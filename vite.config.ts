@@ -6,7 +6,7 @@ import { sitemap } from './build/sitemap.ts';
 import { seo } from './build/seo.ts';
 
 const root = import.meta.dirname;
-const origin = 'https://davidl-11.github.io';
+const origin = 'https://vision.lurz.dev';
 
 // Every folder in demos/ that contains an index.html becomes its own page.
 const demoSlugs = readdirSync(resolve(root, 'demos'), { withFileTypes: true })
@@ -15,8 +15,8 @@ const demoSlugs = readdirSync(resolve(root, 'demos'), { withFileTypes: true })
 const demoEntries = Object.fromEntries(demoSlugs.map((s) => [s, resolve(root, 'demos', s, 'index.html')]));
 
 export default defineConfig({
-  // GitHub Pages serves the site from https://<user>.github.io/Computer-Vision-Basics/
-  base: '/Computer-Vision-Basics/',
+  // GitHub Pages serves the site from the custom domain https://vision.lurz.dev/
+  base: '/',
   plugins: [
     katexHtml(),
     seo({ origin }),

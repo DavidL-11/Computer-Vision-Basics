@@ -1,0 +1,35 @@
+:root {
+  --pattern-on: light-dark(#ffffff, #e9e9ec);
+  --pattern-off: light-dark(#1d1f23, #050506);
+}
+
+.diagram-view {
+  background: var(--bg-elev);
+  padding: 0.4rem 0;
+}
+.diagram-canvas {
+  display: block;
+  width: 100%;
+}
+
+.stats-table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.stats-table th,
+.stats-table td {
+  padding: 0.15rem 1.1rem 0.15rem 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.stats-table th {
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+.stats-table .faint {
+  color: var(--fg-faint);
+}
+.stats-table .bad {
+  color: var(--viz-highlight);
+}

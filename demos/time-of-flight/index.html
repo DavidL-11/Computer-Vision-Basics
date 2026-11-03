@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive time of flight: depth from the round trip of a light pulse, d = c·Δt/2, the timing precision it needs, and the phase shift of a modulated signal with its ambiguity range c/2f." />
+    <title>Time of flight, interactive depth sensing demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Time of flight</h1>
+        <p class="lead">
+          Instead of triangulating, a time-of-flight sensor measures how long its own light takes to reach a surface and
+          come back. Light covers 30 cm in a nanosecond, so the timing has to be extremely precise. Measure the delay of
+          a short pulse directly, or the phase shift of a modulated signal, and see where that phase starts to repeat.
+        </p>
+      </section>
+
+      <section class="demo-section">
+        <h2>A light pulse</h2>
+        <p>A short pulse goes out at \(t = 0\) and comes back, weaker, after the round trip \(\Delta t = 2d / c\).</p>
+        <div class="workspace">
+          <div class="views">
+            <figure class="view card view-wide">
+              <figcaption>
+                <span class="view-title">Emitted and received light over time, in ns</span>
+                <span class="view-hint legend">
+                  <span class="key" style="--key: var(--fg-muted)">emitted</span>
+                  <span class="key" style="--key: var(--accent)">received</span>
+                  <span class="key dashed" style="--key: var(--viz-highlight)">measured arrival, on the timer's steps</span>
+                </span>
+              </figcaption>
+              <div class="view-body">
+                <div class="view-main">
+                  <div id="pulse-plot"></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <section class="card values"><div class="view-body"><div id="pulse-values" class="view-main values-body" aria-live="polite"></div></div></section>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>A modulated signal</h2>
+        <p>
+          The light is modulated with a frequency \(f\), and the sensor compares the phase of what comes back with what
+          it sends, from four samples per period.
+        </p>
+        <div class="workspace">
+          <div class="views">
+            <figure class="view card view-wide">
+              <figcaption>
+                <span class="view-title">Emitted and received intensity over two periods, in ns</span>
+                <span class="view-hint legend">
+                  <span class="key" style="--key: var(--fg-muted)">emitted</span>
+                  <span class="key" style="--key: var(--accent)">received, shifted by \(\varphi\)</span>
+                  <span class="key dot" style="--key: var(--viz-points)">samples \(r_0 \dots r_3\)</span>
+                </span>
+              </figcaption>
+              <div class="view-body">
+                <div class="view-main">
+                  <div id="wave-plot"></div>
+                </div>
+              </div>
+            </figure>
+            <figure class="view card view-wide">
+              <figcaption>
+                <span class="view-title">Measured over true distance, in m</span>
+                <span class="view-hint legend">
+                  <span class="key" style="--key: var(--accent)">measured \(\hat d\)</span>
+                  <span class="key dashed" style="--key: var(--fg-faint)">\(\hat d = d\)</span>
+                  <span>shaded: one ambiguity range \(c / 2f\)</span>
+                </span>
+              </figcaption>
+              <div class="view-body">
+                <div class="view-main">
+                  <div id="range-plot"></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <section class="card values"><div class="view-body"><div id="wave-values" class="view-main values-body" aria-live="polite"></div></div></section>
+        </div>
+      </section>
+
+      <article class="explanation">
+        <h2>Depth from travel time</h2>
+        <p>
+          <a href="../light-plane/">Structured light</a> and <a href="../stereo-depth/">stereo</a> triangulate: they need
+          two viewpoints a baseline apart, and their depth error grows with the square of the distance. Time of flight
+          needs no baseline. The sensor sends light and times its return; the light travels to the surface and back, so
+        </p>
+        $$ d = \frac{c\,\Delta t}{2}, \qquad c \approx 3 \cdot 10^8\ \text{m/s} $$
+        <p>
+          A distance of 1 m means a round trip of 6.67 ns, and 1 mm of depth means 6.7 ps. Timing a single pulse that
+          precisely needs fast detectors and electronics. This is how lidar works: one pulse, or a few, per point,
+          scanned over the scene.
+        </p>
+
+        <h2>Phase instead of time</h2>
+        <p>
+          A time-of-flight camera measures every pixel at once and avoids timing single pulses. It modulates its light
+          with a frequency \(f\), tens of megahertz, and each pixel compares the phase of the light that comes back with
+          the phase of the light that went out. The round trip delays it by \(\Delta t = 2d/c\), a phase shift of
+        </p>
+        $$ \varphi = 2\pi f\,\Delta t = \frac{4\pi f\,d}{c} \qquad\Rightarrow\qquad d = \frac{c\,\varphi}{4\pi f} $$
+        <p>
+          The pixel samples the received intensity \(r(t) = B + a \cos(2\pi f t - \varphi)\) four times per period, a
+          quarter period apart. The background light \(B\) and the strength of the reflection \(a\) are unknown, but they
+          cancel:
+        </p>
+        $$ \varphi = \operatorname{atan2}(r_1 - r_3,\ r_0 - r_2), \qquad a = \tfrac{1}{2}\sqrt{(r_0 - r_2)^2 + (r_1 - r_3)^2} $$
+        <p>
+          A higher frequency turns the same depth error into a larger phase change, so noise on the samples matters less.
+        </p>
+
+        <h2>The ambiguity range</h2>
+        <p>
+          A phase is only known up to whole periods. A surface at \(d\) and one at \(d + c/2f\) give the same phase, so
+          the sensor measures the distance modulo the <strong>ambiguity range</strong>
+        </p>
+        $$ R = \frac{c}{2f} $$
+        <p>
+          which is 7.5 m at 20 MHz and 1.5 m at 100 MHz. A higher frequency is more precise, but its range is shorter.
+          Cameras resolve this by measuring with two or more frequencies: only the true distance fits all of them.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Set the timer resolution of the pulse to 1 ns: the distance comes in steps of 15 cm. To get to 1 cm, the timer needs steps of 67 ps.</li>
+          <li>Add jitter and press <em>New measurement</em> a few times: 100 ps of timing jitter is already 1.5 cm of depth.</li>
+          <li>For the modulated signal, increase the distance slowly: the received wave slides to the right, and at \(c/2f\) it is back where it started. The measured distance drops to 0.</li>
+          <li>Raise the frequency to 100 MHz: the ambiguity range shrinks to 1.5 m, and the sawtooth in the plot gets dense.</li>
+          <li>Add noise to the samples at 10 MHz and at 100 MHz: the same noise gives a ten times smaller depth error at the higher frequency.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

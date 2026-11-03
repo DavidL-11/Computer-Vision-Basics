@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive binary and Gray code structured light: step through n stripe patterns that split the scene into 2ⁿ stripes, decode the projector stripe of every pixel, and see why Gray codes keep errors at stripe borders small." />
+    <title>Binary &amp; Gray code patterns, interactive structured light demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Binary &amp; Gray code patterns</h1>
+        <p class="lead">
+          A single light plane needs one frame per profile. Coded patterns do better: each of \(n\) stripe patterns
+          halves the regions of the one before, and the sequence of bright and dark a pixel sees over the \(n\)
+          frames is the number of the projector stripe that lit it. Step through the patterns, watch the regions split,
+          and compare how the binary and the Gray code cope with pixels on a stripe border.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Camera image, pattern <span id="pattern-caption"></span></span>
+              <span class="view-hint">click to select a pixel</span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="camera-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Bits read from this pattern</span>
+              <span class="view-hint legend">
+                <span>white = 1, black = 0</span>
+                <span class="key dot" style="--key: var(--viz-object)">no projector light (shadow)</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="bits-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Decoded with the binary code</span>
+              <span class="view-hint legend">
+                <span>gray level = stripe number</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">off by more than one stripe</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="binary-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Decoded with the Gray code</span>
+              <span class="view-hint legend">
+                <span>gray level = stripe number</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">off by more than one stripe</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="gray-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">The patterns, one row per frame and one column per projector stripe</span>
+              <span class="view-hint legend">
+                <span>outlined: true stripe of the selected pixel</span>
+                <span>▲ decoded stripe</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="code-table" class="diagram-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">Decoded minus true stripe along row <span id="row-caption"></span></span>
+              <span class="view-hint legend">
+                <span class="key" style="--key: var(--viz-points)">binary</span>
+                <span class="key" style="--key: var(--accent)">Gray</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="error-plot"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>From stripes to codes</h2>
+        <p>
+          With <a href="../light-plane/">one light plane per frame</a>, there is never a doubt which plane lit a pixel,
+          but \(N\) planes need \(N\) frames. Projecting all of them at once is fast, but then the stripes can no longer
+          be told apart. Coded patterns sit in between: number the projector stripes \(0 \dots 2^n - 1\) and project
+          one bit of that number per frame. Pattern \(i\) is bright on all stripes whose code word has bit \(i\) set. A
+          pixel that sees bright, dark, bright, … over the \(n\) frames has read the code word of its stripe:
+        </p>
+        $$ n \text{ patterns} \;\Rightarrow\; 2^n \text{ stripes},\ 2^n - 1 \text{ stripe borders} $$
+        <p>
+          Eight patterns tell 256 stripes apart. Once the stripe is known, its light plane is known, and the depth
+          follows by intersecting the camera ray with it, as in the light-plane demo.
+        </p>
+
+        <h2>Reading a bit</h2>
+        <p>
+          Whether a pixel is "bright" depends on the surface: a dark object under the projector can be darker than a
+          white one without it, and surfaces at a grazing angle get little light. A fixed threshold fails there. Two
+          extra frames fix it: one with the projector fully on, \(I_{\text{white}}\), and one with it off,
+          \(I_{\text{black}}\). A pixel reads 1 if
+        </p>
+        $$ I_i > \tfrac{1}{2} \left(I_{\text{white}} + I_{\text{black}}\right) $$
+        <p>
+          and pixels where \(I_{\text{white}} - I_{\text{black}}\) is tiny are in a shadow of the projector and get no
+          stripe at all. Another common choice is to project every pattern together with its inverse and compare the two.
+        </p>
+
+        <h2>Errors at stripe borders</h2>
+        <p>
+          A pixel that covers a stripe border sees a mix of both stripes, and with blur and noise each bit can come out
+          either way. In the <strong>binary code</strong> several bits change at some borders: between stripes 31 and
+          32 of a 6-bit code, 011111 turns into 100000, and all six bits flip. A pixel there can read any mix, such as
+          111111 = 63 or 000000 = 0, far from both true stripes.
+        </p>
+        <p>
+          The <strong>Gray code</strong> \(g = s \oplus (s \gg 1)\) orders the code words so that neighboring stripes
+          differ in exactly one bit. A pixel on a border can then only be uncertain about that one bit, and reads
+          either of the two neighboring stripes: the error is at most one stripe. Decoding converts the Gray code back
+          with \(b_0 = g_0\) and \(b_i = b_{i-1} \oplus g_i\). The finest pattern has the most borders; when its
+          stripes become narrower than a camera pixel, it can no longer be read, which limits the useful \(n\).
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Press <em>Play</em> and watch the decoded regions split in two with every pattern, from 2 regions to \(2^n\).</li>
+          <li>Compare the two decoded images: the binary code has red pixels scattered along many stripe borders, the Gray code almost only at the edges of objects and shadows. The table below the images counts them.</li>
+          <li>Click a red pixel in the binary image and read its bits in the values below: the pixel is on a border where many bits change at once.</li>
+          <li>Raise the blur and the noise: both codes get more pixels off by one stripe, but only the binary code gets large errors.</li>
+          <li>Increase the number of patterns to 8 and 9: the finest stripes are narrower than a camera pixel, and many pixels can no longer be decoded exactly.</li>
+          <li>Switch to a fixed threshold. With little ambient light, the dark box stays below it even where it is lit; with a lot, the bright surfaces stay above it even where the pattern is dark. Either way, whole surfaces decode wrong, whatever the code. The white/black threshold copes with both.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

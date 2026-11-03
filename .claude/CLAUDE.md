@@ -9,13 +9,13 @@ Content is in English.
 npm run dev       # dev server
 npm test          # Vitest unit tests
 npm run build     # tsc --noEmit + vite build into dist/
-npm run preview   # serve dist/ at http://localhost:4173/Computer-Vision-Basics/
+npm run preview   # serve dist/ at http://localhost:4173/
 ```
 
 ## Stack and layout
 
-- Vite multi-page build with TypeScript and no UI framework. `base` is `/Computer-Vision-Basics/`, so build internal links from
-  `import.meta.env.BASE_URL`.
+- Vite multi-page build with TypeScript and no UI framework. The site is served from https://vision.lurz.dev, so `base` is
+  `/`; still build internal links from `import.meta.env.BASE_URL`.
 - Three.js for 3D, Canvas 2D/WebGL for 2D, our own control kit (`src/shared/controls.ts`), and plain CSS with custom
   properties. IBM Plex Sans/Mono are self-hosted through `@fontsource` (imported in `base.css`).
 - `src/data/chapters.ts` is the single source of truth for the site. The landing page is prerendered from it at
@@ -66,6 +66,10 @@ npm run preview   # serve dist/ at http://localhost:4173/Computer-Vision-Basics/
     `scanlineStereo()` (shortest path with match and occlusion moves by dynamic programming).
   - `stereoScene.ts`: `stereoScene()`, a synthetic rectified pair of flat layers (textured, flat, stripes, disk) with true
     disparity and occlusion masks.
+  - `structuredLight.ts`: a camera and a projector (an inverse camera a baseline b to the right, with toe-in) looking at
+    `TABLETOP` (table, wall, sphere, box): ray-cast `capture()` once per rig, then `render()` the camera image of any
+    projected pattern; `lightPlane()` of a projector column in camera coordinates and `planeDepth()`,
+    z = −Df / (Ax′ + By′ + Cf).
   - `tex.ts`: TeX helpers (`renderTex`, `eq`, `fmt`, `sci`, `texMatrix`, `texSciMatrix`, `texVector`, `texTuple`) for panels
     with live values.
   - `styles/base.css`: design tokens, fonts, header and footer. `styles/controls.css`: the control kit.

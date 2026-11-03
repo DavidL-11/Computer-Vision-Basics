@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive light-plane triangulation: sweep laser stripes over a scene, intersect each camera ray with the light plane, z = −Df / (Ax′ + By′ + Cf), and compare one stripe per frame with many stripes at once." />
+    <title>Light-plane triangulation, interactive structured light demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Light-plane triangulation</h1>
+        <p class="lead">
+          Replace one of the two stereo cameras with a light source whose geometry is known: a laser that projects a
+          thin plane of light. Every bright pixel in the camera image lies on that plane, so its depth follows from one
+          ray–plane intersection, with no search for correspondences. Sweep the plane over the scene to build up the
+          surface, and see what happens when several stripes are projected at once to save time.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">Camera, projector and the light planes of this frame</span>
+              <span class="view-hint legend">
+                <span>drag to orbit, scroll to zoom</span>
+                <span class="key" style="--key: var(--viz-ray)">light plane</span>
+                <span class="key dot" style="--key: var(--accent)">reconstructed point</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">wrong stripe</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="world-view" class="view-3d world-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Camera image, frame <span id="frame-caption"></span></span>
+              <span class="view-hint legend">
+                <span>click a stripe to select a point</span>
+                <span class="key dot" style="--key: var(--accent)">detected peak</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">assigned to the wrong plane</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="camera-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Depth of all points so far</span>
+              <span class="view-hint legend">
+                <span>bright = near</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">depth off by more than 2 cm</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="depth-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>Active instead of passive</h2>
+        <p>
+          <a href="../stereo-depth/">Stereo</a> with two cameras is <em>passive</em>: it works with whatever light the
+          scene reflects, and the hard part is correspondence, finding the same point in both images. On a white wall
+          there is nothing to match. <em>Active</em> methods add light of known geometry. A projector is an inverse
+          camera: instead of receiving a ray through each pixel, it sends one out. If we know which projector pixel lit
+          a camera pixel, the two rays can be intersected exactly as in stereo, and the projector supplies the texture.
+        </p>
+
+        <h2>The light plane</h2>
+        <p>
+          A laser line, or one column of a projector, lights a plane through the projector center. After calibration,
+          its equation in camera coordinates is known:
+        </p>
+        $$ A x + B y + C z + D = 0 $$
+        <p>
+          A bright pixel at \((x', y')\), measured from the principal point, sees the camera ray
+          \(x = x' z / f\), \(y = y' z / f\). Substituting it into the plane equation gives
+        </p>
+        $$ A \frac{x' z}{f} + B \frac{y' z}{f} + C z + D = 0 \quad\Rightarrow\quad z = \frac{-D f}{A x' + B y' + C f} $$
+        <p>
+          and the 3D point is \((x' z / f,\ y' z / f,\ z)\). One frame gives one profile: the curve where the plane cuts
+          the surface. Moving the plane across the scene, by turning a mirror or moving the object on a turntable,
+          gives the whole surface, one profile per frame.
+        </p>
+
+        <h2>Finding the stripe</h2>
+        <p>
+          The laser has to be found in every row. Subtracting an image taken with the laser off removes the scene's own
+          shading; then each local maximum above a threshold is a stripe. A parabola through the maximum and its two
+          neighbors places the peak to a fraction of a pixel: for values \(a, c, b\) the center is shifted by
+          \(\delta = (a - b) / (2(a - 2c + b))\). Where the projector cannot reach, in the shadows to the left of the
+          sphere and the box, there is no stripe, and no depth.
+        </p>
+
+        <h2>Speed vs robustness</h2>
+        <p>
+          One stripe per frame is slow: \(N\) profiles need \(N\) frames, and the scene must not move in between.
+          Projecting \(K\) stripes at once needs only \(N/K\) frames, but now each peak must be matched to one of the
+          \(K\) planes. The obvious rule is to count from the left: the projector is to the right of the camera, and on
+          a surface without occlusions the stripes keep their order. Where a stripe is missing, in a shadow or behind
+          an object, every stripe to its right is assigned to the wrong plane, and its points end up far from the
+          surface.
+        </p>
+        <p>
+          There are two ways out. <em>Multi-frame</em> patterns give every projector column a code that is spread over a
+          few frames, such as <a href="../gray-code/">binary and Gray codes</a>: \(n\) frames tell \(2^n\) columns
+          apart. <em>Single-frame</em> patterns make every part of one image unique, with stripes in a color sequence
+          that never repeats or with a <a href="../speckle-depth/">random dot pattern</a>; they work on moving scenes,
+          but a local patch has to be decoded correctly, which fails more easily on colored or strongly slanted
+          surfaces.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Press <em>Play</em> with one stripe per frame, and watch the profiles appear in the 3D view and the depth image. Orbit the 3D view to look along a light plane.</li>
+          <li>Click the stripe on the sphere, on the box and on the wall, and compare the plane equation and the computed depth \(z\) with the true depth.</li>
+          <li>Switch to 4, 12 and 48 stripes per frame, which shows the complete sweep: fewer frames, but the share of wrong points grows. Look for the rows where they start: just right of a shadow.</li>
+          <li>Make the baseline small: the shadows shrink, and with them the wrong points, but a small baseline also makes the rays meet at a small angle, as in <a href="../stereo-depth/">stereo</a>.</li>
+          <li>Raise the noise and the threshold, or make the stripes wide: weak stripes on the far, grazing parts of the table get lost, and each one lost shifts all stripes to its right.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

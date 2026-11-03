@@ -1,11 +1,11 @@
 # Computer Vision Basics
 
-[![Live demos](https://img.shields.io/badge/demos-live-2ea44f?logo=githubpages&logoColor=white)](https://davidl-11.github.io/Computer-Vision-Basics/)
+[![Live demos](https://img.shields.io/badge/demos-live-2ea44f?logo=githubpages&logoColor=white)](https://vision.lurz.dev/)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/DavidL-11/Computer-Vision-Basics/deploy.yml?branch=main&label=deploy&logo=githubactions&logoColor=white)](https://github.com/DavidL-11/Computer-Vision-Basics/actions/workflows/deploy.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/DavidL-11/Computer-Vision-Basics/blob/main/LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/DavidL-11/Computer-Vision-Basics?logo=github&color=yellow)](https://github.com/DavidL-11/Computer-Vision-Basics/stargazers)
 
-Interactive computer vision fundamentals: **https://davidl-11.github.io/Computer-Vision-Basics/**
+Interactive computer vision fundamentals: **https://vision.lurz.dev/**
 
 If you found this repository useful, please consider starring it on GitHub.
 
@@ -13,83 +13,90 @@ If you found this repository useful, please consider starring it on GitHub.
 
 ### 1. Images, Color and Gamma
 
-- [Sampling & quantization](https://davidl-11.github.io/Computer-Vision-Basics/demos/sampling-quantization/)
-- [Bayer pattern & demosaicing](https://davidl-11.github.io/Computer-Vision-Basics/demos/bayer-demosaicing/)
-- [Color space explorer](https://davidl-11.github.io/Computer-Vision-Basics/demos/color-spaces/)
-- [Chroma subsampling](https://davidl-11.github.io/Computer-Vision-Basics/demos/chroma-subsampling/)
-- [Gamma](https://davidl-11.github.io/Computer-Vision-Basics/demos/gamma/)
+- [Sampling & quantization](https://vision.lurz.dev/demos/sampling-quantization/)
+- [Bayer pattern & demosaicing](https://vision.lurz.dev/demos/bayer-demosaicing/)
+- [Color space explorer](https://vision.lurz.dev/demos/color-spaces/)
+- [Chroma subsampling](https://vision.lurz.dev/demos/chroma-subsampling/)
+- [Gamma](https://vision.lurz.dev/demos/gamma/)
 
 ### 2. Image Filtering
 
-- [Convolution & correlation](https://davidl-11.github.io/Computer-Vision-Basics/demos/convolution/)
-- [Gaussian & separability](https://davidl-11.github.io/Computer-Vision-Basics/demos/separable-gaussian/)
-- [Template matching](https://davidl-11.github.io/Computer-Vision-Basics/demos/template-matching/)
-- [Median vs mean filter](https://davidl-11.github.io/Computer-Vision-Basics/demos/median-filter/)
-- [Morphology & connected components](https://davidl-11.github.io/Computer-Vision-Basics/demos/morphology/)
+- [Convolution & correlation](https://vision.lurz.dev/demos/convolution/)
+- [Gaussian & separability](https://vision.lurz.dev/demos/separable-gaussian/)
+- [Template matching](https://vision.lurz.dev/demos/template-matching/)
+- [Median vs mean filter](https://vision.lurz.dev/demos/median-filter/)
+- [Morphology & connected components](https://vision.lurz.dev/demos/morphology/)
 
 ### 3. Frequency Domain
 
-- [Aliasing & Moiré](https://davidl-11.github.io/Computer-Vision-Basics/demos/aliasing/)
-- [Fourier series](https://davidl-11.github.io/Computer-Vision-Basics/demos/fourier-series/)
-- [2D Fourier transform](https://davidl-11.github.io/Computer-Vision-Basics/demos/fourier-transform/)
-- [Magnitude vs phase](https://davidl-11.github.io/Computer-Vision-Basics/demos/magnitude-phase/)
-- [Deconvolution](https://davidl-11.github.io/Computer-Vision-Basics/demos/deconvolution/)
-- [JPEG & the DCT](https://davidl-11.github.io/Computer-Vision-Basics/demos/jpeg-dct/)
+- [Aliasing & Moiré](https://vision.lurz.dev/demos/aliasing/)
+- [Fourier series](https://vision.lurz.dev/demos/fourier-series/)
+- [2D Fourier transform](https://vision.lurz.dev/demos/fourier-transform/)
+- [Magnitude vs phase](https://vision.lurz.dev/demos/magnitude-phase/)
+- [Deconvolution](https://vision.lurz.dev/demos/deconvolution/)
+- [JPEG & the DCT](https://vision.lurz.dev/demos/jpeg-dct/)
 
 ### 4. Edge Detection
 
-- [Derivatives & noise](https://davidl-11.github.io/Computer-Vision-Basics/demos/edge-derivatives/)
-- [Canny edge detector](https://davidl-11.github.io/Computer-Vision-Basics/demos/canny/)
+- [Derivatives & noise](https://vision.lurz.dev/demos/edge-derivatives/)
+- [Canny edge detector](https://vision.lurz.dev/demos/canny/)
 
 ### 5. Corner Detection
 
-- [Autocorrelation surface](https://davidl-11.github.io/Computer-Vision-Basics/demos/autocorrelation/)
-- [Harris corner detector](https://davidl-11.github.io/Computer-Vision-Basics/demos/harris/)
-- [Harris invariance](https://davidl-11.github.io/Computer-Vision-Basics/demos/harris-invariance/)
+- [Autocorrelation surface](https://vision.lurz.dev/demos/autocorrelation/)
+- [Harris corner detector](https://vision.lurz.dev/demos/harris/)
+- [Harris invariance](https://vision.lurz.dev/demos/harris-invariance/)
 
 ### 6. Feature Matching
 
-- [Scale space & DoG](https://davidl-11.github.io/Computer-Vision-Basics/demos/scale-space/)
-- [SIFT descriptor](https://davidl-11.github.io/Computer-Vision-Basics/demos/sift-descriptor/)
-- [Matching & ratio test](https://davidl-11.github.io/Computer-Vision-Basics/demos/feature-matching/)
+- [Scale space & DoG](https://vision.lurz.dev/demos/scale-space/)
+- [SIFT descriptor](https://vision.lurz.dev/demos/sift-descriptor/)
+- [Matching & ratio test](https://vision.lurz.dev/demos/feature-matching/)
 
 ### 7. Cameras and Optics
 
-- [Homogeneous coordinates](https://davidl-11.github.io/Computer-Vision-Basics/demos/homogeneous-coordinates/)
-- [Pinhole camera: intrinsics & extrinsics](https://davidl-11.github.io/Computer-Vision-Basics/demos/camera-model/)
-- [Thin lens & depth of field](https://davidl-11.github.io/Computer-Vision-Basics/demos/depth-of-field/)
-- [Vanishing points & horizon](https://davidl-11.github.io/Computer-Vision-Basics/demos/vanishing-points/)
-- [Focal length, FOV & orthographic projection](https://davidl-11.github.io/Computer-Vision-Basics/demos/field-of-view/)
+- [Homogeneous coordinates](https://vision.lurz.dev/demos/homogeneous-coordinates/)
+- [Pinhole camera: intrinsics & extrinsics](https://vision.lurz.dev/demos/camera-model/)
+- [Thin lens & depth of field](https://vision.lurz.dev/demos/depth-of-field/)
+- [Vanishing points & horizon](https://vision.lurz.dev/demos/vanishing-points/)
+- [Focal length, FOV & orthographic projection](https://vision.lurz.dev/demos/field-of-view/)
 
 ### 8. Transformations and Calibration
 
-- [2D transformations](https://davidl-11.github.io/Computer-Vision-Basics/demos/transformations-2d/)
-- [SVD visualized](https://davidl-11.github.io/Computer-Vision-Basics/demos/svd/)
-- [Line fitting: vertical vs total least squares](https://davidl-11.github.io/Computer-Vision-Basics/demos/line-fitting/)
-- [Homography & rectification](https://davidl-11.github.io/Computer-Vision-Basics/demos/homography/)
-- [DLT calibration](https://davidl-11.github.io/Computer-Vision-Basics/demos/dlt-calibration/)
+- [2D transformations](https://vision.lurz.dev/demos/transformations-2d/)
+- [SVD visualized](https://vision.lurz.dev/demos/svd/)
+- [Line fitting: vertical vs total least squares](https://vision.lurz.dev/demos/line-fitting/)
+- [Homography & rectification](https://vision.lurz.dev/demos/homography/)
+- [DLT calibration](https://vision.lurz.dev/demos/dlt-calibration/)
 
 ### 9. Epipolar Geometry
 
-- [Two-view geometry & epipolar lines](https://davidl-11.github.io/Computer-Vision-Basics/demos/epipolar-geometry/)
-- [8-point algorithm](https://davidl-11.github.io/Computer-Vision-Basics/demos/eight-point/)
+- [Two-view geometry & epipolar lines](https://vision.lurz.dev/demos/epipolar-geometry/)
+- [8-point algorithm](https://vision.lurz.dev/demos/eight-point/)
 
 ### 10. Dense Motion Estimation
 
-- [Matching cost surface](https://davidl-11.github.io/Computer-Vision-Basics/demos/matching-cost/)
-- [Lucas–Kanade step by step](https://davidl-11.github.io/Computer-Vision-Basics/demos/lucas-kanade/)
-- [Coarse-to-fine alignment](https://davidl-11.github.io/Computer-Vision-Basics/demos/coarse-to-fine/)
-- [Parametric alignment](https://davidl-11.github.io/Computer-Vision-Basics/demos/parametric-alignment/)
-- [Patch-based vs regularized flow](https://davidl-11.github.io/Computer-Vision-Basics/demos/optical-flow/)
-- [Motion parallax & focus of expansion](https://davidl-11.github.io/Computer-Vision-Basics/demos/motion-parallax/)
+- [Matching cost surface](https://vision.lurz.dev/demos/matching-cost/)
+- [Lucas–Kanade step by step](https://vision.lurz.dev/demos/lucas-kanade/)
+- [Coarse-to-fine alignment](https://vision.lurz.dev/demos/coarse-to-fine/)
+- [Parametric alignment](https://vision.lurz.dev/demos/parametric-alignment/)
+- [Patch-based vs regularized flow](https://vision.lurz.dev/demos/optical-flow/)
+- [Motion parallax & focus of expansion](https://vision.lurz.dev/demos/motion-parallax/)
 
 ### 11. Stereo Vision
 
-- [Disparity, depth & triangulation](https://davidl-11.github.io/Computer-Vision-Basics/demos/stereo-depth/)
-- [Vergence & rectification](https://davidl-11.github.io/Computer-Vision-Basics/demos/rectification/)
-- [Scanline matching cost](https://davidl-11.github.io/Computer-Vision-Basics/demos/scanline-matching/)
-- [Disparity map](https://davidl-11.github.io/Computer-Vision-Basics/demos/disparity-map/)
-- [Random-dot stereogram](https://davidl-11.github.io/Computer-Vision-Basics/demos/random-dot-stereogram/)
+- [Disparity, depth & triangulation](https://vision.lurz.dev/demos/stereo-depth/)
+- [Vergence & rectification](https://vision.lurz.dev/demos/rectification/)
+- [Scanline matching cost](https://vision.lurz.dev/demos/scanline-matching/)
+- [Disparity map](https://vision.lurz.dev/demos/disparity-map/)
+- [Random-dot stereogram](https://vision.lurz.dev/demos/random-dot-stereogram/)
+
+### 12. Structured Light
+
+- [Light-plane triangulation](https://vision.lurz.dev/demos/light-plane/)
+- [Binary & Gray code patterns](https://vision.lurz.dev/demos/gray-code/)
+- [Speckle pattern depth](https://vision.lurz.dev/demos/speckle-depth/)
+- [Time of flight](https://vision.lurz.dev/demos/time-of-flight/)
 
 ## Read the code, too
 

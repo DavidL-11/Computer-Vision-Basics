@@ -494,7 +494,32 @@ export const chapters: Chapter[] = [
     summary:
       'Active 3D sensing: projecting known light patterns to make correspondence easy, and measuring depth directly with time of flight.',
     concepts: ['Active vs passive', 'Light-plane triangulation', 'Binary & Gray codes', 'Speckle patterns', 'Time of flight'],
-    demos: [],
+    demos: [
+      {
+        title: 'Light-plane triangulation',
+        description:
+          'Sweep a laser plane over a scene and intersect each camera ray with it, z = −Df / (Ax′ + By′ + Cf); then project many stripes at once and see which ones get mixed up.',
+        slug: 'light-plane',
+      },
+      {
+        title: 'Binary & Gray code patterns',
+        description:
+          'Step through n stripe patterns that split the scene into 2ⁿ stripes, decode the stripe of every pixel, and see why Gray codes keep errors at stripe borders to one stripe.',
+        slug: 'gray-code',
+      },
+      {
+        title: 'Speckle pattern depth',
+        description:
+          'Project random dots, match each window against a reference image of a plane at known depth with NCC, and turn the shift along the row into depth.',
+        slug: 'speckle-depth',
+      },
+      {
+        title: 'Time of flight',
+        description:
+          'Depth from the round trip of light, d = c·Δt/2: the timing precision a pulse needs, and the phase shift of a modulated signal with its ambiguity range c/2f.',
+        slug: 'time-of-flight',
+      },
+    ],
   },
   {
     id: 'surface-reconstruction',

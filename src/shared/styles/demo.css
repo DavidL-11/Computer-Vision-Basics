@@ -330,3 +330,12 @@
 .legend .key.dashed::before {
   border-top-style: dashed;
 }
+.legend .key.dot::before {
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.25em;
+  vertical-align: 0.05em;
+  border: 0;
+  border-radius: 50%;
+  background: var(--key);
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive speckle pattern depth sensing: project random dots, match each window against a reference image of a plane at known depth with normalized cross-correlation, and turn the shift into depth." />
+    <title>Speckle pattern depth, interactive structured light demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Speckle pattern depth</h1>
+        <p class="lead">
+          A projector next to the camera throws a fixed pattern of random dots onto the scene. Every small window of the
+          pattern looks different, so a single image is enough to find where each window came from. Matching it
+          against a reference image of the dots on a plane at a known depth gives a shift along the row, and the shift
+          gives the depth.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Camera image of the scene</span>
+              <span class="view-hint">click to select a window</span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="camera-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Reference image: the dots on a plane at \(z_0\)</span>
+              <span class="view-hint legend">
+                <span class="key" style="--key: var(--accent)">best match</span>
+                <span class="key dashed" style="--key: var(--fg-muted)">true position</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="reference-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Estimated depth \(\hat z\)</span>
+              <span class="view-hint legend">
+                <span>bright = near</span>
+                <span class="key dot" style="--key: var(--viz-object)">no reliable match</span>
+                <span class="key dot" style="--key: var(--viz-highlight)">off by more than 2 cm</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="depth-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">True depth \(z\)</span>
+              <span class="view-hint legend">
+                <span>same gray scale</span>
+                <span class="key dot" style="--key: var(--viz-object)">not lit by the projector</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="truth-view" class="image-frame"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">NCC of the selected window with the reference, over the shift \(s\) in px</span>
+              <span class="view-hint legend">
+                <span class="key" style="--key: var(--accent)">best shift</span>
+                <span class="key dashed" style="--key: var(--fg-muted)">true shift</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="ncc-plot"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>Texture where there is none</h2>
+        <p>
+          Window matching in <a href="../scanline-matching/">stereo</a> needs texture, and many surfaces have none:
+          in this scene, every surface has a single color. A <em>speckle</em> projector solves this by adding texture: a
+          laser shines through a diffuser and throws a fixed pattern of thousands of random dots, usually in the near
+          infrared, so that people do not see it. The pattern is random, so every window of it is different from every
+          other window along the row, and a single camera image is enough. This is how the first Kinect worked.
+        </p>
+
+        <h2>A reference image instead of a second camera</h2>
+        <p>
+          The projector sits a baseline \(b\) beside the camera, with a parallel optical axis. Its dots therefore move
+          only along the rows, just like the pixels of a rectified stereo pair. Instead of a second image, the device
+          stores one picture of the dots on a plane at a known depth \(z_0\), taken during calibration. A point at depth
+          \(z\) shows the dots shifted by
+        </p>
+        $$ s = f\,b \left( \frac{1}{z} - \frac{1}{z_0} \right) \quad\Rightarrow\quad z = \frac{1}{1/z_0 + s/(f\,b)} $$
+        <p>
+          compared to the reference image: to the right for points in front of the plane, to the left for points
+          behind it. The relation is the stereo formula \(z = f\,b / d\), measured relative to the reference plane.
+        </p>
+
+        <h2>Finding the shift</h2>
+        <p>
+          For each pixel, a window around it is compared with windows of the reference image along the same row, for
+          every shift in the search range. The comparison uses the normalized cross-correlation
+        </p>
+        $$ \text{NCC} = \frac{\sum (I - \bar I)(R - \bar R)}{\sqrt{\sum (I - \bar I)^2 \sum (R - \bar R)^2}} $$
+        <p>
+          which ignores the gain and bias between the two windows: a dark surface or one at a slant reflects the dots
+          more weakly, but in the same arrangement. A parabola through the best cost and its two neighbors gives the
+          shift to a fraction of a pixel, and pixels whose best NCC is too low get no depth. These include the
+          shadows, which the projector cannot reach, and windows that cross a depth edge, where half the window belongs
+          to another shift.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Click on the box, the sphere and the wall, and compare the NCC curves: one clear peak, at the dashed true shift. Then click near an edge of the box, where the peak is lower and can sit at the wrong shift.</li>
+          <li>Make the window small: the depth image gets noisy, with many isolated wrong pixels. Make it large: the noise goes away, but edges get thick and blurred.</li>
+          <li>Lower the dot density to 0.05: many windows contain only a dot or two and become ambiguous.</li>
+          <li>Raise the ambient light until the image saturates, like a depth camera in sunlight: the dots disappear, and so does the depth.</li>
+          <li>Halve the baseline: shifts and their range shrink, so the same matching error becomes a larger depth error.</li>
+          <li>Move the reference plane \(z_0\): the shifts change sign where the scene crosses it, but the depth stays the same.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
