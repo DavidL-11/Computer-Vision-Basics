@@ -525,17 +525,38 @@ export const chapters: Chapter[] = [
     number: 13,
     title: 'Surface Reconstruction',
     summary:
-      'From point clouds to surfaces: aligning scans with ICP, estimating normals, implicit functions and extracting meshes with marching cubes.',
+      'From scans to a surface: aligning point clouds with ICP, describing the surface as the zero set of an implicit function, and extracting it with marching squares and marching cubes.',
     concepts: [
       'Procrustes alignment',
       'ICP',
-      'Normal estimation',
-      'Implicit surfaces',
+      'Normals by plane fitting',
+      'Point-to-plane distance',
+      'Implicit functions',
       'Marching squares / cubes',
       "Hoppe's method",
+      'Partition of unity',
       'TSDF fusion',
     ],
-    demos: [],
+    demos: [
+      {
+        title: 'Iterative closest points (ICP)',
+        description:
+          'Align two partially overlapping 2D scans step by step: select points, pair them with their closest points, weight and reject pairs, solve with Procrustes, and compare point-to-point with point-to-plane.',
+        slug: 'icp',
+      },
+      {
+        title: 'Marching squares',
+        description:
+          'Extract the iso-line f = c of a function sampled on a grid, cell by cell: the 16 cases, crossings by linear interpolation and the ambiguous saddle cells.',
+        slug: 'marching-squares',
+      },
+      {
+        title: 'Marching cubes',
+        description:
+          'Switch the corners of one cube between inside and outside and see the triangles from the lookup table, the vertices placed by interpolation, and how 256 cases reduce to 15.',
+        slug: 'marching-cubes',
+      },
+    ],
   },
 ];
 

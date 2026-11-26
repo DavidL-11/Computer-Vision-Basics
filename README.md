@@ -98,6 +98,12 @@ with or endorsed by FAU.
 - [Speckle pattern depth](https://vision.lurz.dev/demos/speckle-depth/)
 - [Time of flight](https://vision.lurz.dev/demos/time-of-flight/)
 
+### 13. Surface Reconstruction
+
+- [Iterative closest points (ICP)](https://vision.lurz.dev/demos/icp/)
+- [Marching squares](https://vision.lurz.dev/demos/marching-squares/)
+- [Marching cubes](https://vision.lurz.dev/demos/marching-cubes/)
+
 ## Read the code, too
 
 The algorithms behind the demos are written out by hand instead of calling an image-processing library, so the code
