@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive marching cubes: set the eight corner values of a cube, see the 8-bit case index, the triangles from the lookup table and the vertices placed by linear interpolation, and how 256 cases reduce to 15 by symmetry." />
+    <title>Marching cubes: the 256 cases of a cube, interactive demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Marching cubes</h1>
+        <p class="lead">
+          Marching cubes turns a function sampled on a 3D grid into a triangle mesh of its zero set, one cube at a time.
+          Here is a single cube: switch its corners between inside and outside, change their values, and see which
+          triangles the lookup table gives and where their vertices go.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Cube, case <span id="case-caption"></span></span>
+              <span class="view-hint legend">
+                <span class="key dot" style="--key: var(--inside)">\(f &lt; 0\), inside</span>
+                <span class="key dot" style="--key: var(--outside)">\(f \ge 0\), outside</span>
+                <span class="key" style="--key: var(--surface)">outer side</span>
+                <span class="key" style="--key: var(--surface-back)">inner side</span>
+                <span>click a corner to select it, click again to flip it; drag to orbit</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="cube-view" class="view-3d cube-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">The 15 classes</span>
+              <span class="view-hint">one representative each, triangles with vertices at the edge midpoints; click one to load it</span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="classes" class="mc-classes"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>From squares to cubes</h2>
+        <p>
+          <a href="../marching-squares/">Marching squares</a> extracts a curve from a 2D grid; marching cubes does the
+          same for a surface in a 3D grid. The function \(f\) is sampled at the grid nodes, with \(f &lt; 0\) inside the
+          object and \(f &gt; 0\) outside, and each cell of the grid is a cube with 8 corners. For every cube:
+        </p>
+        <ol>
+          <li>Mark each corner as inside (\(f &lt; 0\)) or outside. With 8 corners there are \(2^8 = 256\) configurations, numbered by the case index \(\sum_k 2^k [f_k &lt; 0]\).</li>
+          <li>Look up the case in a table. The entry lists triangles, each given by three cube edges on which its vertices lie. Only edges with one inside and one outside corner are used.</li>
+          <li>Place each vertex on its edge by linear interpolation of the two corner values: \(t = f_a / (f_a - f_b)\) from corner \(a\). For the values 5 and −1, the vertex lies \(5/6\) of the way from the first corner.</li>
+        </ol>
+        <p>
+          Neighboring cubes share a face, so they compute the same vertices on the shared edges, and the triangles of
+          all cubes together form one connected mesh.
+        </p>
+
+        <h2>Fifteen classes</h2>
+        <p>
+          Many of the 256 cases are the same up to a rotation of the cube; the 24 rotations leave 23 different ones.
+          Swapping inside and outside does not change where the surface is either, only which side faces out, and with
+          that the count drops to 15. Lorensen and Cline listed these 15 when they introduced the method in 1987, and
+          the full table can be generated from them. The panel on the right shows one representative of each class,
+          the one with the fewest inside corners.
+        </p>
+
+        <h2>Ambiguous faces</h2>
+        <p>
+          A face whose two inside corners are diagonal has the same problem as a saddle in marching squares: the
+          corner signs do not say whether the two inside corners are connected across the face. The table on this page
+          always separates them. The cube on the other side of the face makes the same choice, so the surface has no
+          holes. Swapping inside and outside turns that choice around, which is why a case and its complement can
+          need different triangles even though they belong to the same class. Treating them as identical, as the
+          first published table did, can leave holes where two cubes disagree about a shared face.
+        </p>
+
+        <h2>Where it is used</h2>
+        <p>
+          In surface reconstruction, the scans are first <a href="../icp/">aligned</a>, and then an implicit function
+          is built from the merged points and evaluated on a grid. Examples are the signed distance to the tangent plane
+          of the nearest point (Hoppe's method), a blend of such distances over several nearby points, or a truncated
+          signed distance field averaged over many depth images. Marching cubes is the last step, which turns the grid
+          into a mesh.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>With the default values, only corner 0 is inside and one triangle cuts it off. Drag \(f\) at corner 0 from −1 to −5: the triangle moves away from the corner, since \(t = f_0 / (f_0 - f_1)\) grows from 1/6 to 1/2 on the edge to corner 1.</li>
+          <li>Switch the vertex placement to <em>edge midpoint</em>: this is the triangle as the table alone gives it. The values only decide where along each edge the vertices go.</li>
+          <li>Select corner 1 and flip it: two neighboring inside corners give a quadrilateral made of two triangles.</li>
+          <li>Load class 3, two inside corners on a face diagonal: each gets its own triangle, because on an ambiguous face the inside corners are kept apart. Press <em>Swap inside / outside</em>: the complement needs four triangles that form one band, and the colors of the two sides swap.</li>
+          <li>Load class 1 and swap inside and outside: the triangle stays where it is, but now its outer side faces corner 0.</li>
+          <li>Click through the classes and count the triangles: from 1 for a single corner up to 4. Class 8, four corners on one face, is a flat square of two triangles halfway up the cube.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

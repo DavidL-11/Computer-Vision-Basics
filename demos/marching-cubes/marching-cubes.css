@@ -1,0 +1,40 @@
+:root {
+  --inside: light-dark(#2f6fdf, #6a9cff);
+  --outside: light-dark(#e0892b, #ffac4d);
+  --surface: light-dark(#d9dbe3, #5b6172);
+  --surface-back: light-dark(#8fb1ec, #2f4f8f);
+  --surface-edge: light-dark(#d02a46, #ff5c77);
+}
+
+.cube-view {
+  aspect-ratio: 4 / 3;
+}
+.mc-classes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.6rem;
+  background: var(--bg-sunken);
+}
+.mc-class {
+  margin: 0;
+  padding: 0.2rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--bg-elev);
+  cursor: pointer;
+}
+.mc-class:hover {
+  border-color: var(--border);
+}
+.mc-class.is-current {
+  border-color: var(--accent);
+}
+.mc-class figcaption {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+.values .muted {
+  color: var(--fg-faint);
+}
