@@ -96,7 +96,10 @@ describe('classify', () => {
   it('finds the smallest family and its DOF', () => {
     expect(classify(H({}))).toEqual({ family: 'identity', dof: 0 });
     expect(classify(H({ tx: 0.2 }))).toEqual({ family: 'translation', dof: 2 });
-    expect(classify(H({ theta: 0.3 }))).toEqual({ family: 'linear', dof: 4 });
+    expect(classify(H({ theta: 0.3 }))).toEqual({ family: 'rigid', dof: 3 });
+    expect(classify(H({ theta: 0.3, tx: 0.2 }))).toEqual({ family: 'rigid', dof: 3 });
+    expect(classify(H({ sx: 1.5, sy: 1.5, theta: 0.3 }))).toEqual({ family: 'similarity', dof: 4 });
+    expect(classify(H({ sx: 1.4, sy: 0.7 }))).toEqual({ family: 'linear', dof: 4 });
     expect(classify(H({ mirror: 'y-axis' }))).toEqual({ family: 'linear', dof: 4 });
     expect(classify(H({ ax: 0.3, ty: 0.1 }))).toEqual({ family: 'affine', dof: 6 });
     expect(classify(H({ h: 0.1 }))).toEqual({ family: 'projective', dof: 8 });

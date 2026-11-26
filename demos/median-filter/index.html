@@ -68,7 +68,7 @@
         <ul>
           <li>
             <strong>Gaussian noise</strong> adds a small random value to every pixel, \(I = I_0 + \eta\) with
-            \(\eta \sim \mathcal{N}(0, \sigma^2)\), like the electronic noise of a sensor.
+            \(\eta \sim \mathcal{N}(0, \sigma^2)\) on intensities in [0, 1] (clipped afterwards), like the electronic noise of a sensor.
           </li>
           <li>
             <strong>Salt-and-pepper noise</strong> leaves most pixels intact but sets a fraction of them to black or
@@ -87,7 +87,7 @@
           Averaging \(N\) independent noise values reduces their standard deviation by a factor \(\sqrt{N} = n\),
           which works well for Gaussian noise. But the mean is sensitive to outliers: a single white pixel on black
           contributes \(1/N\) to every output pixel of its window and leaves a gray square. The mean also mixes the two
-          sides of every edge, so edges get blurred.
+          sides of every edge, so edges get blurred. At the border, the edge pixels are copied outward.
         </p>
 
         <h2>Median filter</h2>
@@ -110,14 +110,15 @@
 
         <div class="callout">
           <strong>Measuring the result.</strong> The values panel compares every image with the original using the
-          peak signal-to-noise ratio \(\mathrm{PSNR} = 10 \log_{10} (1 / \mathrm{MSE})\) dB. Higher is better.
+          peak signal-to-noise ratio \(\mathrm{PSNR} = 10 \log_{10} (\mathrm{MAX}^2 / \mathrm{MSE})\) dB with \(\mathrm{MAX} = 1\) for intensities in
+          [0, 1]. Higher is better.
         </div>
 
         <h2>Try this</h2>
         <ul class="try">
           <li>With salt-and-pepper noise, compare the two filters at size 3: the median removes nearly all dots, the mean turns each into a gray blotch.</li>
           <li>Select a noisy pixel and look at the sorted window in the values panel: the black and white values sit at the ends, far from the median.</li>
-          <li>Raise the density to 0.3: size 3 is no longer enough for the median, because windows now often contain many outliers. Try size 5.</li>
+          <li>Raise the density to 0.3: size 3 is no longer enough for the median, because more windows now have more than half outliers, so single dots survive. Try size 5.</li>
           <li>Switch to Gaussian noise: now the mean holds up much better, and the PSNR values of the two filters are close.</li>
           <li>Follow an edge in the row profile: the median follows the step, the mean turns it into a ramp as wide as the window.</li>
           <li>Choose the test chart and filter size 7: the median rounds off corners and removes the finest lines completely.</li>

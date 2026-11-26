@@ -69,6 +69,10 @@
         <h2>Dilation and erosion</h2>
         $$ A \oplus B = \{\, z \mid (\hat B)_z \cap A \neq \emptyset \,\}, \qquad A \ominus B = \{\, z \mid B_z \subseteq A \,\} $$
         <p>
+          This is the usual textbook set notation. In words: dilation collects all positions where \(B\) hits \(A\),
+          erosion all positions where \(B\) fits inside \(A\).
+        </p>
+        <p>
           <strong>Dilation</strong> keeps every position where \(B\) touches the object: objects grow by the shape of
           \(B\), small holes and gaps close, and nearby objects merge. <strong>Erosion</strong> keeps only the positions
           where \(B\) fits completely inside: objects shrink, and specks and thin lines disappear. The two are dual:
@@ -86,7 +90,7 @@
           <strong>Opening</strong> erodes and then dilates. Everything that survives the erosion grows back, so large
           objects keep their shape, but whatever \(B\) cannot fit into (specks, thin lines, narrow bridges) is gone.
           The opening is the union of all copies of \(B\) that fit inside \(A\). <strong>Closing</strong> does the
-          opposite: it fills holes, gaps and bays that are smaller than \(B\) without growing the objects. Applying
+          opposite: it fills holes, gaps and bays that are smaller than \(B\) and leaves everything else unchanged. Applying
           either one a second time changes nothing.
         </p>
         <p>
@@ -99,7 +103,7 @@
           Two foreground pixels belong to the same component if a path of neighboring foreground pixels connects
           them. With <strong>4-connectivity</strong>, neighbors share an edge; with <strong>8-connectivity</strong>,
           diagonal neighbors count too. A diagonal line is one object with 8-connectivity but falls apart into single
-          pixels with 4-connectivity.
+          pixels with 4-connectivity. For holes, the background uses the other connectivity.
         </p>
         <p>
           The classic <strong>two-pass algorithm</strong> scans the image row by row. Each foreground pixel gets the
@@ -115,7 +119,7 @@
           <li>Apply a closing: the small holes in the rectangle, the gap in the ring and the notch in the disk are filled. The 5 × 5 hole is only filled from radius 3 on, when \(B\) no longer fits into it.</li>
           <li>Dilate with radius 3 and compare the shapes of \(B\): the square keeps the corners of the rectangle, the disk rounds them, and the cross leaves them notched.</li>
           <li>Choose the boundary operation and increase the radius: the outlines get thicker.</li>
-          <li>Set the radius to 0, so that every operation leaves \(A\) unchanged, and switch between 4- and 8-connectivity: the diagonal line is one component or 17.</li>
+          <li>Set the radius to 0, so that erosion, dilation, opening and closing leave \(A\) unchanged (the boundary becomes empty), and switch between 4- and 8-connectivity: the diagonal line is one component or 17.</li>
           <li>Paint a diagonal line of your own and switch the connectivity again.</li>
           <li>Paint two shapes that almost touch and dilate them: they merge into one component, and the count in the values panel drops.</li>
         </ul>

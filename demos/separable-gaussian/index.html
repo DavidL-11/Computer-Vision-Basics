@@ -77,10 +77,11 @@
           The Gaussian weights neighbors by their distance from the center, with a standard deviation \(\sigma\) that
           sets the amount of blur:
         </p>
-        $$ G_\sigma = \frac{1}{2\pi\sigma^2} \, e^{-\frac{x^2 + y^2}{2\sigma^2}} $$
+        $$ G_\sigma(x, y) = \frac{1}{2\pi\sigma^2} \, e^{-\frac{x^2 + y^2}{2\sigma^2}} $$
         <p>
           It never reaches zero, so in practice it is cut off at \(\pm 3\sigma\), which keeps 99.7 % of the weight in
-          each direction, and the samples are normalized to sum to 1. A kernel for \(\sigma\) is then
+          each direction, and the samples are normalized to sum to 1. The cut-off radius is a convention (2σ to 3σ
+          are common; a 5 × 5 kernel for σ = 1 uses 2σ). A kernel for \(\sigma\) is then
           \(P = 2\lceil 3\sigma \rceil + 1\) pixels wide.
         </p>
 
@@ -112,7 +113,7 @@
         <h2>Repeated box filtering</h2>
         <p>
           Convolving a box filter with itself gives a triangle, then a piecewise quadratic, and so on: if you convolve
-          many times with a box filter, it converges to a Gaussian. This is the central limit theorem: the sum of many
+          many times with a box filter, it approaches a Gaussian (after rescaling by its standard deviation). This is the central limit theorem: the sum of many
           independent random variables tends to a normal distribution. Variances add under convolution, and a box of width \(w\)
           has variance \((w^2 - 1)/12\), so \(n\) boxes give
         </p>

@@ -239,7 +239,7 @@ function renderValues(m: Motion, sel: Visible | null, e: Vec2 | null): void {
     const zKnown = depthFromFlow(K, fl.x0, fl.x1, m.T, deltaRotation(m));
     const z = (v: number) => (Number.isFinite(v) ? `${fmt(v, 2)}\\ \\text{m}` : '\\text{no parallax}');
     point = `
-      ${eq(`\\mathbf{X} = ${texTuple(POINTS[sel.index].X, 1)},\\quad Z = ${fmt(fl.Z0, 2)}\\ \\text{m}`)}
+      ${eq(`\\mathbf{X} = ${texTuple(POINTS[sel.index].X, 1)},\\ \\text{(world)},\\quad \\text{depth } Z = ${fmt(fl.Z0, 2)}\\ \\text{m}`)}
       ${eq(`\\mathbf{x}_0 = ${texTuple(fl.x0, 1)},\\quad \\mathbf{x}_1 = ${texTuple(fl.x1, 1)}`)}
       ${eq(`\\mathbf{x}_1 - \\mathbf{x}_0 = ${texTuple(total, 2)} \\approx \\underbrace{${texTuple(tr, 2)}}_{\\text{translation}} + \\underbrace{${texTuple(rot, 2)}}_{\\text{rotation}}`)}
       ${eq(`\\text{depth from the flow: } \\hat Z = \\htmlClass{result}{${z(zKnown)}}${rotating ? `,\\quad \\text{ignoring the rotation: } ${z(zIgnoring)}` : ''}`)}`;

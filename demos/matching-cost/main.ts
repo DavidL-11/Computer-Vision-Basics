@@ -275,6 +275,7 @@ function renderValues(surfaces: Record<Metric, Float64Array>, s: ReturnType<type
   const value = cost(state.metric, s, params);
   const nearest = [Math.round(state.tu), Math.round(state.tv)];
   const inRange = Math.abs(nearest[0]) <= R && Math.abs(nearest[1]) <= R;
+  const isNeighbor = (b: number, t: number) => b === Math.floor(t) || b === Math.ceil(t);
   const extra =
     state.metric === 'gain-bias'
       ? (() => {
@@ -285,7 +286,7 @@ function renderValues(surfaces: Record<Metric, Float64Array>, s: ReturnType<type
   const rows = (Object.keys(METRICS) as Metric[])
     .map((m) => {
       const b = best(surfaces[m], R, m);
-      const ok = b.u === nearest[0] && b.v === nearest[1];
+      const ok = isNeighbor(b.u, state.tu) && isNeighbor(b.v, state.tv);
       return `<tr${m === state.metric ? ' class="current"' : ''}><td>${METRICS[m].label}</td><td>(${b.u}, ${b.v})</td><td class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : `off by ${fmt(Math.hypot(b.u - state.tu, b.v - state.tv), 1)} px`}</td></tr>`;
     })
     .join('');
@@ -310,7 +311,7 @@ function renderValues(surfaces: Record<Metric, Float64Array>, s: ReturnType<type
       <div class="value-block">
         <h3>Best shift of every metric</h3>
         <table class="metric-table">
-          <thead><tr><th>metric</th><th>${renderTex('\\hat{\\mathbf{u}}')}</th><th>vs ${renderTex(`(${nearest[0]}, ${nearest[1]})`)}</th></tr></thead>
+          <thead><tr><th>metric</th><th>${renderTex('\\hat{\\mathbf{u}}')}</th><th>vs ${renderTex(`\\mathbf{u}^*`)}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>

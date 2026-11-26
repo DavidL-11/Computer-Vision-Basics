@@ -65,7 +65,8 @@
         <h2>Vertical least squares</h2>
         <p>
           Given points \((x_i, y_i)\), find \(m\) and \(b\) of the line \(y = mx + b\) that minimize the squared
-          <em>vertical</em> distances:
+          <em>vertical</em> distances (here \(b\) is the intercept; in the total least squares fit below, \(b\) is the
+          \(y\)-component of the line's normal):
         </p>
         $$ E = \sum_{i=1}^{n} \big(y_i - (m x_i + b)\big)^2 = \left\| \begin{bmatrix} x_1 & 1 \\ \vdots & \vdots \\ x_n & 1 \end{bmatrix} \begin{bmatrix} m \\ b \end{bmatrix} - \begin{bmatrix} y_1 \\ \vdots \\ y_n \end{bmatrix} \right\|^2 = \|Ap - y\|^2 $$
         <p>Setting the derivative to zero gives the normal equations and their closed-form solution:</p>
@@ -115,7 +116,7 @@
         <h2>Try this</h2>
         <ul class="try">
           <li>With the noisy line, compare the dashed residuals: the orange ones are vertical, the teal ones meet the line at a right angle. The two lines are almost the same here.</li>
-          <li>Choose <em>Steep line</em>: the vertical residuals get long, and the orange line comes out flatter than the points (about 75° instead of 78°), while the teal one follows them.</li>
+          <li>Choose <em>Steep line</em>: the vertical residuals get long, and the orange line comes out flatter than the points (about 75° where the points run at about 79°), while the teal one follows them.</li>
           <li>Choose <em>Vertical line</em>: vertical least squares returns a line tilted by only about 19°, far from the points. Set the noise to 0: all \(x_i\) are equal, \(A^\top A\) is singular and there is no solution at all, while total least squares finds \(x = 1.5\).</li>
           <li>Go back to the noisy line and drag <em>rotate</em>: the teal line turns with the points and its \(E\) stays exactly the same. The orange \(E\) grows, and around 60° to 65° the orange line breaks away from the points.</li>
           <li>Choose <em>One outlier</em>: its bar dwarfs the others and both lines tilt towards it. A point three times as far away counts nine times as much.</li>

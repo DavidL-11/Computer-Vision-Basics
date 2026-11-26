@@ -138,7 +138,7 @@ function describe(space: Space, rgb: RGB): string {
     case 'hsv':
       return `(${fmt(c[0], 0)}^\\circ,\\ ${fmt(c[1], 2)},\\ ${fmt(c[2], 2)})`;
     case 'ycbcr':
-      return texTuple(c.map((v) => v * 255), 1);
+      return texTuple(c.map((v) => v * 255), 0);
     case 'lab':
       return texTuple(c, 1);
   }

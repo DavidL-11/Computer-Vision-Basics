@@ -17,7 +17,7 @@ const W = 240;
 const H = 180;
 
 function defaults() {
-  return { v: 128, sigma: 3, gamma: 0.5 };
+  return { v: 128, sigma: 3, gamma: 2 };
 }
 const state = defaults();
 
@@ -47,7 +47,7 @@ let adjustSource: RGBImage = addImagePicker(adjustControls, { names: ['scene', '
   adjustDirty = true;
   schedule();
 });
-adjustControls.addBinding(state, 'gamma', { label: 'γ', min: 0.2, max: 3, step: 0.05 });
+adjustControls.addBinding(state, 'gamma', { label: 'γ', min: 0.5, max: 5, step: 0.1 });
 adjustControls.addResetButton(() => {
   state.gamma = defaults().gamma;
   ui.refresh();
@@ -127,8 +127,8 @@ function renderValues(): void {
     <div class="value-grid">
       <div class="value-block">
         <h3>Gamma adjustment</h3>
-        ${eq(`\\text{per channel: } (R, G, B) \\to (R^{${fmt(g, 2)}},\\ G^{${fmt(g, 2)}},\\ B^{${fmt(g, 2)}})`)}
-        ${eq(`\\text{luma only: } (R, G, B) \\to \\frac{Y'^{\\,${fmt(g, 2)}}}{Y'} \\, (R, G, B)`)}
+        ${eq(`\\text{per channel: } (R, G, B) \\to (R^{1/${fmt(g, 1)}},\\ G^{1/${fmt(g, 1)}},\\ B^{1/${fmt(g, 1)}})`)}
+        ${eq(`\\text{luma only: } (R, G, B) \\to \\frac{Y'^{\\,1/${fmt(g, 1)}}}{Y'} \\, (R, G, B)`)}
       </div>
     </div>`;
 }

@@ -151,7 +151,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Magnitude vs phase',
         description:
-          'Combine the Fourier magnitude of one image with the phase of another and see that the phase carries the structure, while magnitude spectra all look alike.',
+          'Combine the Fourier magnitude of one image with the phase of another and see that the phase carries the structure, while the magnitude spectra of natural images look much alike.',
         slug: 'magnitude-phase',
       },
       {
@@ -213,7 +213,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Harris invariance',
         description:
-          'Change brightness and contrast, shift, rotate and scale an image, detect corners again and measure how many come back: covariant with rotation, not with scale.',
+          'Change brightness and contrast, shift, rotate and scale an image, detect corners again and measure how many come back: covariant with translation and rotation, not with scale.',
         slug: 'harris-invariance',
       },
     ],
@@ -259,7 +259,7 @@ export const chapters: Chapter[] = [
     number: 7,
     title: 'Cameras and Optics',
     summary:
-      'From the pinhole model to real lenses: perspective projection, homogeneous coordinates, intrinsic and extrinsic parameters, field of view and distortion.',
+      'From the pinhole model to real lenses: perspective projection, homogeneous coordinates, intrinsic and extrinsic parameters, field of view and depth of field.',
     concepts: [
       'Pinhole model',
       'Aperture & lenses',
@@ -391,7 +391,6 @@ export const chapters: Chapter[] = [
     summary:
       'Estimating motion between frames: motion parallax and the focus of expansion, matching error metrics, Lucas–Kanade, coarse-to-fine search, parametric motion and per-pixel optical flow.',
     concepts: [
-      'Optical flow vs motion flow',
       'Motion parallax',
       'Focus of expansion',
       'Aperture problem',

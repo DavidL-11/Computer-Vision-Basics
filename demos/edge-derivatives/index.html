@@ -128,8 +128,8 @@
           <li>of the <strong>illumination</strong>, like the border of a shadow.</li>
         </ul>
         <p>
-          Edges are much more compact than the full image and still carry most of its structure, so they help to
-          recover the geometry of a scene and the viewpoint, and they are a basis for recognition.
+          Edges are a compact summary of an image. They help to recover the geometry of a scene and the viewpoint,
+          and they are a starting point for recognition.
         </p>
 
         <h2>Edges are peaks of the derivative</h2>
@@ -167,7 +167,8 @@
         $$ \frac{d}{dx}(f * g) = f * \frac{d g}{dx}, \qquad G'_\sigma(x) = -\frac{x}{\sigma^2} \, G_\sigma(x) = -\frac{x}{\sqrt{2\pi}\,\sigma^3} \, e^{-\frac{x^2}{2\sigma^2}} $$
         <p>
           This saves one operation. In the demo, \(\frac{dg}{dx}\) is the central difference of the sampled Gaussian,
-          so the two curves in the derivative plot agree up to rounding, and it follows the continuous
+          so the two curves in the derivative plot agree up to rounding (except within a few pixels of the image
+          border), and it follows the continuous
           \(G'_\sigma\) closely. For an image, the Gaussian derivative in one direction is a 2D kernel that
           differentiates along \(x\) and smooths along \(y\):
         </p>
@@ -190,7 +191,8 @@
           Every extremum of the first derivative is a zero crossing of the second, so edges can be found as zero
           crossings, too. But in a flat, noisy region the second derivative crosses zero all the time. The demo only
           marks crossings where the first derivative reaches the threshold \(t\), and these coincide with the peaks.
-          Differentiating twice amplifies noise even more, so the second derivative needs smoothing all the more.
+          Here the second derivative is the central difference applied twice, so each value looks two pixels to
+          either side. Differentiating twice amplifies noise even more, so the second derivative needs smoothing all the more.
         </p>
 
         <h2>Try this</h2>

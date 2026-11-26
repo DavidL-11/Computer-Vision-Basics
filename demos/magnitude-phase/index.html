@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Interactive magnitude vs phase demo: swap the Fourier magnitude and phase of two images and see that the phase carries the structure, while magnitude spectra of natural images all look alike." />
+    <meta name="description" content="Interactive magnitude vs phase demo: swap the Fourier magnitude and phase of two images and see that the phase carries the structure, while the magnitude spectra of natural images look much alike." />
     <title>Magnitude vs phase, interactive demo · Computer Vision Basics</title>
   </head>
   <body>
@@ -88,7 +88,7 @@
         </p>
         $$ F(u, v) = |F(u, v)| \, e^{i \varphi(u, v)} $$
         <p>
-          The <strong>magnitude</strong> \(|F|\) says how strong the sinusoid of frequency \((u, v)\) is, the
+          The <strong>amplitude</strong> \(|F|\) (also called magnitude) says how strong the sinusoid of frequency \((u, v)\) is, the
           <strong>phase</strong> \(\varphi\) where its crests lie. Both are needed to get the image back. The
           experiment here keeps one of them and replaces the other: the result \(\mathcal{F}^{-1}\{|A| \, e^{i \angle
           B}\}\) has exactly the frequency content of A, but the wave positions of B.

@@ -45,7 +45,7 @@ toolbar.addResetButton(() => {
 const imageControls = ui.panel('image-view');
 const geometry = imageControls.addFolder({ title: 'Geometry' });
 geometry.addBinding(state, 'angle', { label: 'rotation θ (°)', min: -180, max: 180, step: 1 });
-geometry.addBinding(state, 'scale', { label: 'scale s', min: 0.5, max: 2, step: 0.01 });
+geometry.addBinding(state, 'scale', { label: 'image scale', min: 0.5, max: 2, step: 0.01 });
 const intensity = imageControls.addFolder({ title: 'Intensity' });
 intensity.addBinding(state, 'gain', { label: 'contrast α', min: 0.25, max: 2, step: 0.01 });
 intensity.addBinding(state, 'bias', { label: 'brightness b', min: -0.5, max: 0.5, step: 0.01 });
@@ -345,7 +345,7 @@ function renderValues(): void {
       <div class="value-block">
         <h3>Keypoint</h3>
         ${eq(`\\text{original: } (${fmt(kp.x, 1)},\\ ${fmt(kp.y, 1)}),\\quad \\sigma = ${fmt(kp.sigma, 2)}`)}
-        ${eq(`\\text{transformed: } (${fmt(x, 1)},\\ ${fmt(y, 1)}),\\quad s\\sigma = ${fmt(sigma, 2)}`)}
+        ${eq(`\\text{transformed: } (${fmt(x, 1)},\\ ${fmt(y, 1)}),\\quad \\sigma' = ${fmt(sigma, 2)}`)}
         ${eq(`\\text{octave } ${b.location.octave}, \\ L_{${b.location.level}}: \\ \\sigma = ${fmt(b.location.sigmaOctave, 2)} \\text{ octave pixels}`)}
         ${eq(`\\text{cell width } ${CELL_WIDTH}\\sigma = ${fmt(CELL_WIDTH * b.location.sigmaOctave, 1)}, \\quad \\text{window } ${fmt(CELL_WIDTH * CELLS * b.location.sigmaOctave, 1)} \\text{ octave pixels}`)}
       </div>

@@ -124,8 +124,8 @@
 
         <h2>Try this</h2>
         <ul class="try">
-          <li>Set the noise to 0 and the points to 8: \(\sigma_9 = 0\), \(\hat F\) equals \(F\), and the estimated lines cover the true ones.</li>
-          <li>Set the noise back to 1 px and turn normalization off. The column sizes of \(A\) range over five orders of magnitude, \(\sigma_1 / \sigma_8\) jumps, and the error on the other points grows several times.</li>
+          <li>Set the noise to 0 and the points to 8: \(\sigma_9 = 0\), \(\hat F\) equals \(F\) (both scaled to \(\|F\| = 1\)), and the estimated lines cover the true ones.</li>
+          <li>Set the noise back to 1 px and turn normalization off (with more than 8 points). The column sizes of \(A\) range over five orders of magnitude, \(\sigma_1 / \sigma_8\) jumps, and the error on the other points grows several times.</li>
           <li>Without normalization, compare <em>enforce rank 2</em> on and off: forcing rank 2 in pixel coordinates makes the error even larger. With normalization it hardly costs anything.</li>
           <li>Turn off <em>enforce rank 2</em> and zoom out until you reach an epipole: the epipolar lines no longer meet in one point but cross in a cloud. The panel shows \(\sigma_3 \ne 0\).</li>
           <li>Increase the number of points with 1 px noise: the error on the other points shrinks, while the error on the used points stays near the noise level.</li>

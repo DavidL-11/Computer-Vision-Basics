@@ -79,8 +79,8 @@
         $$ f\big(I(x, \sigma)\big) = f\big(I'(x', \sigma')\big) $$
         <p>
           Each image has to be processed independently, so the size can't be negotiated between them. Instead, every
-          point picks the scale at which a response function has an extremum. When the image is scaled by \(s\), that
-          extremum moves to \(s\sigma\), and the patch grows with it. This is what the
+          point picks the scale at which a response function has an extremum. When the image is enlarged by a factor \(a\), that
+          extremum moves to \(a\sigma\), and the patch grows with it. This is what the
           <a href="../harris-invariance/">Harris detector</a> with its fixed window lacks.
         </p>
 
@@ -161,7 +161,7 @@
           <li>Turn on the rejected points: along the dark ellipse, the white bar and the yellow ring, \(D\) has extrema that the curvature test removes as edges. Raise \(r\) to 40 and a few of them come back.</li>
           <li>Add noise with \(\sigma_n = 0.05\) and set \(t\) to 0.005: the number of keypoints nearly doubles, with small circles where there is no blob. At \(t = 0.03\) it drops back to about the count of the clean image.</li>
           <li>Turn off the interpolation: keypoints snap to whole pixels of their octave and to the discrete scales \(\sigma_0 k^i\), so the circles only come in a few sizes.</li>
-          <li>Change the number of intervals \(s\): with more intervals, the scales are sampled more finely, but \(D\) gets smaller with \(k - 1\), so the same threshold keeps fewer points.</li>
+          <li>Change the number of intervals \(s\): with more intervals, the scales are sampled more finely, but \(D\) gets smaller with \(k - 1\), so the same threshold keeps fewer points (implementations usually divide the threshold by \(s\) to compensate).</li>
         </ul>
       </article>
     </main>

@@ -29,12 +29,12 @@ describe('gamma adjustment', () => {
   img.data.set([0.8, 0.4, 0.2]);
 
   it('per channel changes the ratios between channels', () => {
-    const [r, g] = getPixel(adjustChannels(img, 2), 0, 0);
+    const [r, g] = getPixel(adjustChannels(img, 0.5), 0, 0);
     expect(r / g).toBeCloseTo(4, 6);
   });
 
   it('on luma keeps the ratios and applies the curve to Y′', () => {
-    const out = getPixel(adjustLuma(img, 2), 0, 0);
+    const out = getPixel(adjustLuma(img, 0.5), 0, 0);
     expect(out[0] / out[1]).toBeCloseTo(2, 6);
     expect(luma(out)).toBeCloseTo(luma([0.8, 0.4, 0.2]) ** 2, 6);
   });

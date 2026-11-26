@@ -11,7 +11,7 @@
       <section class="demo-intro">
         <h1>SVD visualized</h1>
         <p class="lead">
-          The singular value decomposition \(A = U \Sigma V^\top\) splits every matrix into a rotation, a scaling along
+          The singular value decomposition \(A = U \Sigma V^\top\) splits every matrix into an orthogonal map, a scaling along
           the axes and another rotation. Watch a 2 × 2 matrix turn the unit circle into an ellipse step by step, solve
           \(Ax = b\) with the pseudo-inverse, and rebuild an image from only its largest singular values.
         </p>
@@ -80,7 +80,7 @@
       <article class="explanation">
         <h2>The singular value decomposition</h2>
         <p>Every real \(m \times n\) matrix \(A\) can be written as</p>
-        $$ A = U \Sigma V^\top, \qquad U^\top U = V V^\top = I $$
+        $$ A = U \Sigma V^\top, \qquad U^\top U = I, \quad V^\top V = I $$
         <ul>
           <li>\(U\) (\(m \times m\)) is orthogonal; its columns \(u_i\) are the <em>left singular vectors</em>,</li>
           <li>\(\Sigma\) (\(m \times n\)) is diagonal with the <em>singular values</em> \(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\),</li>

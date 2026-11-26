@@ -8,6 +8,8 @@
  *    border are not eaten away from outside.
  */
 
+import { random } from '../../src/shared/noise';
+
 export interface Binary {
   width: number;
   height: number;
@@ -164,14 +166,6 @@ export function labelComponents(a: Binary, connectivity: Connectivity): Componen
     sizes[labels[i] - 1]++;
   }
   return { labels, count: number.size, sizes };
-}
-
-/** Deterministic pseudo-random numbers, so the initial image is the same on every load. */
-function random(seed: number) {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
 }
 
 /**

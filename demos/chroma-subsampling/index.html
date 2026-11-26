@@ -69,12 +69,14 @@
         <p>
           The chroma channels are stored at a reduced resolution, one value per \(f_x \times f_y\) block (here the
           block average). The notation \(J{:}a{:}b\) describes a region 4 pixels wide and 2 rows high: \(J = 4\) luma
-          samples per row, \(a\) chroma samples in the first row and \(b\) additional ones in the second.
+          samples per row, \(a\) chroma samples in the first row and \(b\) the number of changes in chroma samples
+          between the first and the second row. With \(b = 0\) the second row reuses the chroma of the first, so the
+          vertical resolution is halved too.
         </p>
         <ul>
           <li><strong>4:4:4</strong>: no subsampling.</li>
           <li><strong>4:2:2</strong>: half horizontal resolution, \(2 \times 1\) blocks. Common in professional video.</li>
-          <li><strong>4:2:0</strong>: half resolution in both directions, \(2 \times 2\) blocks. The default for JPEG and most video.</li>
+          <li><strong>4:2:0</strong>: half resolution in both directions, \(2 \times 2\) blocks. Common in JPEG and most consumer video.</li>
           <li><strong>4:1:1</strong>: a quarter of the horizontal resolution, \(4 \times 1\) blocks.</li>
         </ul>
         <p>With \(f_x \times f_y\) blocks, the number of stored values per pixel drops from 3 to</p>

@@ -44,16 +44,16 @@ export function blur(img: RGBImage, sigma: number, space: BlurSpace): RGBImage {
   return mapPixels(gaussianBlur(linear, sigma), (rgb) => rgb.map(linearToSrgb) as typeof rgb);
 }
 
-/** v → v^γ on every channel separately. */
+/** v → v^(1/γ) on every channel separately; γ > 1 brightens the shadows. */
 export function adjustChannels(img: RGBImage, gamma: number): RGBImage {
-  return mapPixels(img, ([r, g, b]) => [r ** gamma, g ** gamma, b ** gamma]);
+  return mapPixels(img, ([r, g, b]) => [encodeGamma(r, gamma), encodeGamma(g, gamma), encodeGamma(b, gamma)]);
 }
 
-/** Applies v → v^γ to the luma Y′ only and scales R, G, B by the same factor, keeping their ratios. */
+/** Applies v → v^(1/γ) to the luma Y′ only and scales R, G, B by the same factor, keeping their ratios. */
 export function adjustLuma(img: RGBImage, gamma: number): RGBImage {
   return mapPixels(img, (rgb) => {
     const y = luma(rgb);
-    const s = y > 0 ? y ** gamma / y : 0;
+    const s = y > 0 ? encodeGamma(y, gamma) / y : 0;
     return [clamp01(rgb[0] * s), clamp01(rgb[1] * s), clamp01(rgb[2] * s)];
   });
 }

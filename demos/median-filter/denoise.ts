@@ -4,34 +4,17 @@
  */
 
 import { boxKernel1D, correlateSeparable, pixelAt } from '../../src/shared/filter';
-import { type Plane, clamp01, createPlane } from '../../src/shared/image';
+import { type Plane, createPlane } from '../../src/shared/image';
+import { gaussianNoise, random } from '../../src/shared/noise';
 
 export type Noise = 'salt-pepper' | 'gaussian';
 
-/** Deterministic pseudo-random numbers in [0, 1), so the same seed gives the same noise. */
-export function random(seed: number): () => number {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
-}
+export { gaussianNoise };
 
 /** Each pixel is replaced with probability `density` by black or white (half each). */
 export function saltAndPepper(p: Plane, density: number, seed: number): Plane {
   const rand = random(seed);
   return { ...p, data: p.data.map((v) => (rand() < density ? (rand() < 0.5 ? 0 : 1) : v)) };
-}
-
-/** Adds zero-mean Gaussian noise (Box–Muller transform) and clips to [0, 1]. */
-export function gaussianNoise(p: Plane, sigma: number, seed: number): Plane {
-  const rand = random(seed);
-  return {
-    ...p,
-    data: p.data.map((v) => {
-      const n = Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
-      return clamp01(v + sigma * n);
-    }),
-  };
 }
 
 export function meanFilter(p: Plane, size: number): Plane {

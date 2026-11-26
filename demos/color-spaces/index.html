@@ -118,9 +118,9 @@
         <h2>Interpolation</h2>
         <p>
           A straight line between two colors is a different path through the colors in every space. In RGB, red to
-          green passes through a dull olive. HSV keeps the saturation and walks around the color wheel instead, and
+          green passes through a dark olive. HSV walks around the color wheel instead, keeping saturation and value fixed when both colors share them, and
           L*a*b* changes lightness evenly. Some points on a straight line in L*a*b* have no RGB equivalent; these are
-          clipped to the nearest displayable value.
+          clipped channel by channel to the displayable range.
         </p>
 
         <h2>Try this</h2>

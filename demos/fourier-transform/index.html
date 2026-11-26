@@ -81,15 +81,16 @@
         </p>
         $$ A \cos\!\big(2\pi (ux + vy) / N + \varphi\big), \qquad A = \frac{2 |F(u, v)|}{N^2}, \quad \varphi = \angle F(u, v). $$
         <p>
-          The <strong>magnitude</strong> \(|F|\) says how strong the wave is, the <strong>phase</strong> \(\varphi\)
-          where its crests lie. The transform is computed with the fast Fourier transform, which splits it into
+          The <strong>amplitude</strong> \(|F|\) (also called magnitude) says how strong the wave is, the
+          <strong>phase</strong> \(\varphi\) where its crests lie. The height \(A\) of the cosine above is a different
+          quantity: the <em>cosine height</em>. The transform is computed with the fast Fourier transform, which splits it into
           smaller transforms and needs about \(N^2 \log_2 N^2\) operations instead of \(N^4\).
         </p>
 
         <h2>Reading the spectrum</h2>
         <p>
           The spectrum is shown with \((0, 0)\) in the center. That is the <em>DC term</em>, the sum of all pixels;
-          low frequencies lie close to it, fine detail far out, up to the Nyquist frequency \(\pm N/2\) at the border.
+          low frequencies lie close to it, fine detail far out, up to the Nyquist frequency \(\pm N/2\) at the border (\(N/2\) cycles per image = \(\tfrac{1}{2}\) cycle per pixel).
           The magnitudes cover many orders of magnitude, so they are shown on a logarithmic scale. Natural images have
           most of their energy at low frequencies. A straight edge contains all frequencies perpendicular to it and
           shows up as a line through the center, rotated by 90° against the edge. The transform treats the image as

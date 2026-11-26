@@ -115,7 +115,10 @@ const view0 = new PixelView(document.getElementById('i0-view')!, (x, y) => {
   state.y = y;
   schedule();
 });
-const view1 = new PixelView(document.getElementById('i1-view')!, (x, y) => setStart(x - state.x, y - state.y));
+const view1 = new PixelView(document.getElementById('i1-view')!, (x, y) => {
+  const win = windowOf();
+  setStart(x - win.x, y - win.y);
+});
 const surfaceView = new PixelView(document.getElementById('surface-view')!, (a, b) => setStart(-R + a * STEP, -R + b * STEP));
 const patchViews = ['patch-i0', 'patch-i1', 'patch-e'].map((id) => new PixelView(document.getElementById(id)!));
 const plot = new Plot(document.getElementById('convergence-plot')!, 200);

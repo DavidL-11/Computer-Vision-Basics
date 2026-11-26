@@ -84,12 +84,16 @@ export const applyH = (H: Mat3, [x, y]: Vec2): Vec3 => mulMat3Vec(H, [x, y, 1]);
 export const toPoint = ([x, y, w]: Vec3): Vec2 => [x / w, y / w];
 export const mapPoint = (H: Mat3, p: Vec2): Vec2 => toPoint(applyH(H, p));
 
-export type Family = 'identity' | 'translation' | 'linear' | 'affine' | 'projective';
+export type Family = 'identity' | 'translation' | 'rigid' | 'similarity' | 'linear' | 'affine' | 'projective';
 
 const EPS = 1e-9;
 const near = (a: number, b: number) => Math.abs(a - b) < EPS;
 
-/** The smallest of the families that contains H, with its degrees of freedom. H is normalized so that h₂₂ = 1. */
+/**
+ * The smallest of the families that contains H, with its degrees of freedom: translation 2, rigid (R, t) 3,
+ * similarity (sR, t) 4, affine 6, projective 8. Without a translation, 'linear' is a general 2 × 2 matrix that is not
+ * a similarity (4 DOF). Reflections are not rigid or similarity transformations. H is normalized so that h₂₂ = 1.
+ */
 export function classify(H: Mat3): { family: Family; dof: number } {
   const m = H.map((v) => v / H[8]);
   const block = [m[0], m[1], m[3], m[4]];
@@ -97,6 +101,12 @@ export function classify(H: Mat3): { family: Family; dof: number } {
   if (!near(m[6], 0) || !near(m[7], 0)) return { family: 'projective', dof: 8 };
   const identityBlock = [1, 0, 0, 1].every((v, i) => near(block[i], v));
   if (identityBlock) return shift ? { family: 'translation', dof: 2 } : { family: 'identity', dof: 0 };
+  const [a, b, c, d] = block;
+  const similar = Math.abs(a * b + c * d) < EPS && Math.abs(a * a + c * c - (b * b + d * d)) < EPS && a * d - b * c > 0;
+  if (similar) {
+    const rigid = near(a * a + c * c, 1);
+    return rigid ? { family: 'rigid', dof: 3 } : { family: 'similarity', dof: 4 };
+  }
   return shift ? { family: 'affine', dof: 6 } : { family: 'linear', dof: 4 };
 }
 
@@ -135,8 +145,8 @@ export function ratioAlong(H: Mat3, a: Vec2, b: Vec2, t: number): number {
 
 /**
  * The image of the point at infinity (dx, dy, 0): all lines with direction d meet there after the transformation.
- * Its w' = g dx + h dy is 0 for affine transformations, so parallel lines stay parallel; otherwise they meet at a
- * finite point, the vanishing point of that direction.
+ * Its w' = g dx + h dy is 0 for affine transformations (and for projective ones in the directions with g dx + h dy = 0),
+ * so those parallel lines stay parallel; otherwise they meet at a finite point, the vanishing point of that direction.
  */
 export const meetingPoint = (H: Mat3, [dx, dy]: Vec2): Vec3 => mulMat3Vec(H, [dx, dy, 0]);
 

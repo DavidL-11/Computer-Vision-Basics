@@ -139,7 +139,8 @@
           <strong>not covariant with scaling</strong>, because the window
           has a fixed size in pixels. Detectors for matching between images of different scale also have to choose
           the size of the window per point, by searching in scale space as well, for example with the Difference of
-          Gaussians.
+          Gaussians (see <a href="../scale-space/">Scale space &amp; DoG</a>). How many corners are lost in the demo
+          depends on the image, since sharp and rounded corners behave differently.
         </p>
 
         <h2>Measuring repeatability</h2>
@@ -155,11 +156,11 @@
 
         <h2>Try this</h2>
         <ul class="try">
-          <li>Shift the image by whole and by half pixels: every corner is found again, within \(\varepsilon\) of where it should be.</li>
-          <li>Rotate by 90°: all corners are found again. Try 30° and 45°: nearly all, apart from interpolation effects. The rotation curve stays high.</li>
-          <li>Scale up to \(s = 2\): only about half of the corners come back. Scale down to 0.5, where the checkerboard squares shrink to a few pixels, and it gets even worse.</li>
-          <li>Lower the contrast to \(a = 0.5\): \(C\) shrinks by a factor of 16, and a third of the corners fall below the fixed threshold. Above 1, \(C\) grows instead, and at about 1.2 the bright background starts to clip to white.</li>
-          <li>Now turn on the relative threshold: the contrast curve stays at 100% below 1, and only clipping at high contrast loses corners.</li>
+          <li>Shift the image by whole pixels: the corners are found again, within \(\varepsilon\) of where they should be. With half pixels, resampling blurs the image a little, and a few weak corners may drop out.</li>
+          <li>Rotate by 90°: the corners are found again. Try 30° and 45°: most of them come back, apart from interpolation effects. The rotation curve stays high.</li>
+          <li>Scale up to \(s = 2\): clearly fewer corners come back. Scale down to 0.5, where the checkerboard squares shrink to a few pixels, and look at the scale curve there.</li>
+          <li>Lower the contrast to \(a = 0.5\): \(C\) shrinks by a factor of 16, and the weaker corners fall below the fixed threshold. Above 1, \(C\) grows instead, and once the bright background clips to white, the image content itself changes.</li>
+          <li>Now turn on the relative threshold: the contrast curve stays high below 1, and mainly clipping at high contrast loses corners.</li>
           <li>Change the brightness: corners stay until parts of the image are clipped to black or white.</li>
         </ul>
       </article>

@@ -77,7 +77,7 @@
           \begin{bmatrix} X \\ Y \\ Z \\ 1 \end{bmatrix}
         $$
         <p>
-          \(P = K [R \mid t]\) is the \(3 \times 4\) <em>projection matrix</em>. It is also often called \(M\). The
+          \(P = K [R \mid t]\) is the \(3 \times 4\) <em>projection matrix</em>. It is also often called \(M\); equivalently \(P = KR\,[I \mid -C]\). The
           pixel \((u, v)\) is found by dividing by \(w\), which here equals the depth \(Z_c\). Scaling \(P\) by any
           non-zero factor gives the same pixels, so of its 12 entries only 11 are free. This matches the camera's 11
           degrees of freedom: 5 in \(K\) (\(f_x, f_y, s, u_0, v_0\)), 3 for the rotation and 3 for the translation.
@@ -141,7 +141,7 @@
         </p>
         $$ R^\top = R_z(\text{yaw}) \, R_x(\text{pitch} - 90^\circ) \, R_z(\text{roll}) $$
         <p>
-          The \(-90^\circ\) turns the optical axis from straight up to horizontal. \(R\) and \(t = -R\,C\) are then
+          The \(-90^\circ\) turns the optical axis from straight up to horizontal. This order differs from \(R = R_z R_y R_x\) in the lecture; any such product is a rotation. \(R\) and \(t = -R\,C\) are then
           computed from them.
         </p>
 

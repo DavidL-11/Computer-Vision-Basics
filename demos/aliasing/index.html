@@ -9,7 +9,7 @@
   <body>
     <main class="demo-page">
       <section class="demo-intro">
-        <h1>Aliasing &amp; Moiré</h1>
+        <h1>Aliasing &amp; moiré</h1>
         <p class="lead">
           Sample a signal too sparsely and a high frequency disguises itself as a low one. Sample a sinusoid and find its
           alias, then shrink an image and see the same effect as moiré, and how blurring before subsampling prevents it.
@@ -103,6 +103,10 @@
           by its samples if
         </p>
         $$ f_s &gt; 2 f_\text{max}. $$
+        <p class="muted small">
+          The lecture writes \(\geq\); at exactly \(2 f_\text{max}\) the samples can still miss the signal, as the
+          phase example under “Try this” shows.
+        </p>
         <p>
           \(2 f_\text{max}\) is the <em>Nyquist rate</em>, and \(f_s / 2\) the <em>Nyquist frequency</em> of a given
           sampling rate: more than two samples per period. Above the Nyquist frequency, the alias folds back: raising

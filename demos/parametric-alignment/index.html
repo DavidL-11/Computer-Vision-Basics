@@ -138,7 +138,7 @@
         <p>For the affine model, for example,</p>
         $$ \frac{\partial \mathbf{x}'}{\partial \mathbf{p}} = \begin{bmatrix} 1 & 0 & x & y & 0 & 0 \\ 0 & 1 & 0 & 0 & x & y \end{bmatrix}, \qquad \mathbf{J}_1 = \begin{bmatrix} I_x & I_y & x I_x & y I_x & x I_y & y I_y \end{bmatrix} . $$
         <p>
-          Each entry of \(\mathbf{J}_1\), taken over the whole image, is one of the steepest-descent images: the change
+          Each entry of \(\mathbf{J}_1\), taken over the whole image, is one of the steepest-descent images (the Jacobian, shown as images): the change
           of the warped image when one parameter grows a little. The images for \(t_x\) and \(t_y\) are just the
           gradients; the others are the gradients weighted by the position, which is why the corners of the image
           carry most of the information about rotation and scaling.
@@ -173,13 +173,13 @@
 
         <h2>Try this</h2>
         <ul class="try">
-          <li>Press <em>Play</em> with the defaults: shift (10, −7), rotation 15° and scale 1.12 move the image corners by more than 30 px. The affine model needs 15 updates. For ten of them the corner error falls slowly, since the linearization only roughly points the way; then, once the estimate is close, it drops from 4 px to 0.05 px within three steps, the fast final convergence of Gauss–Newton. The error image fades to almost uniform gray; the last 0.05 px comes from interpolation, since \(I_1\) was made by resampling the image.</li>
-          <li>Switch the model to translation: no shift can explain a rotation and a scaling, the estimate drifts and still ends 33 px off at the corners after 30 iterations, and the error image keeps strong edges that grow towards the border. Euclidean converges in 19 updates but stays 13 px off, since it cannot scale.</li>
-          <li>Set the tilt \(g\) to 1.5: the affine model no longer settles and stays about 16 px off at the corners, while the projective model reaches 0.16 px after 27 updates.</li>
-          <li>Choose the projective model at the defaults: it needs 19 updates and ends at 0.37 px instead of 0.05 px. Its two extra parameters cannot stay at zero; they also fit the interpolation errors. With a pure shift (rotation 0, scale 1), translation ends within 0.005 px after 7 updates and projective at 0.11 px. A model should be as simple as the motion allows.</li>
+          <li>Press <em>Play</em> with the defaults: shift (10, −7), rotation 15° and scale 1.12 move the image corners by more than 30 px. For the first updates the corner error falls slowly, since the linearization only roughly points the way; once the estimate is close, it drops within a few steps, the fast final convergence of Gauss–Newton. The error image fades to almost uniform gray; a small rest comes from interpolation, since \(I_1\) was made by resampling the image.</li>
+          <li>Switch the model to translation: no shift can explain a rotation and a scaling, the estimate ends far off at the corners, and the error image keeps strong edges that grow towards the border. Euclidean gets closer, but cannot scale and so stays off too.</li>
+          <li>Set the tilt \(g\) to 1.5: the affine model no longer settles and stays clearly off at the corners, while the projective model still reaches a small corner error, after more updates.</li>
+          <li>Choose the projective model at the defaults: it needs more updates and ends with a larger corner error than the affine model. Its two extra parameters cannot stay at zero; they also fit the interpolation errors. With a pure shift (rotation 0, scale 1), translation ends closer to the truth than projective. A model should be as simple as the motion allows.</li>
           <li>Compare the steepest-descent images for \(t_x\) and \(a_{00}\): the second is the first multiplied by \(x\), faint in the middle and strong at the left and right, with opposite signs on the two sides.</li>
-          <li>Change the pre-smoothing \(\sigma\): at 3 the iteration converges in 10 updates but only to 0.17 px, at 1 it takes 23 updates and ends at 0.02 px, and at 0.5 the fence and the flowers only look linear over about a pixel and the estimate never settles. Smoothing widens the basin and speeds up the first steps, detail makes the result accurate. A <a href="../coarse-to-fine/">pyramid</a> gets both.</li>
-          <li>Choose the test chart: its repeated bars look alike at many shifts, and with this large motion the estimate never gets going and is still 33 px off after 30 steps. Reduce the motion to shift (3, −2), rotation 3° and scale 1.04, and it converges.</li>
+          <li>Change the pre-smoothing \(\sigma\): with a large value the iteration needs fewer updates but ends less accurately, with a small one it needs more updates and ends closer to the truth, and with a very small one the fine detail only looks linear over about a pixel and the estimate never settles. Smoothing widens the basin and speeds up the first steps, detail makes the result accurate. A <a href="../coarse-to-fine/">pyramid</a> gets both.</li>
+          <li>Choose the test chart: its repeated bars look alike at many shifts, and with this large motion the estimate never gets going and is still far off after 30 steps. Reduce the motion to a small shift, rotation and scale, and it converges.</li>
         </ul>
       </article>
     </main>

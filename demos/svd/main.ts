@@ -168,7 +168,7 @@ function renderValues(A: Mat2, s: SVD2, b: Vec2, sol: Solution, approx: Plane): 
         )} ${texMatrix(rows2(Vt), 3)}`)}
         <p class="muted small">
           ${renderTex('V^\\top')}: rotation by ${renderTex(`${deg(-s.angleV)}^\\circ`)};
-          ${renderTex('U')}: ${s.mirrored ? 'mirror, then rotation' : 'rotation'}, ${renderTex(`u_1`)} at ${renderTex(`${deg(s.angleU)}^\\circ`)};
+          ${renderTex('U')}: ${s.mirrored ? 'rotate + mirror' : 'rotation'}, ${renderTex(`u_1`)} at ${renderTex(`${deg(s.angleU)}^\\circ`)};
           ${renderTex(`\\det A = ${fmt(det2(A), 3)} = ${s.mirrored ? '-' : ''}\\sigma_1 \\sigma_2`)}
         </p>
       </div>

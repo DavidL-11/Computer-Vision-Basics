@@ -129,7 +129,7 @@
         </p>
         $$ C = \lambda_1 \lambda_2 - \alpha (\lambda_1 + \lambda_2)^2 = \det(M) - \alpha \operatorname{trace}(M)^2 $$
         <p>
-          with a small constant \(\alpha\), commonly 0.04 to 0.06. \(C\) is large and positive at corners, negative
+          with a small constant \(\alpha\), commonly 0.04 to 0.06 (often written \(R\) and \(k\) elsewhere). \(C\) is large and positive at corners, negative
           on edges, where one eigenvalue dominates, and close to 0 in flat regions.
         </p>
 
@@ -138,7 +138,7 @@
           <li>Input: the image \(I\). \(M\) is computed at every pixel.</li>
           <li>Compute the image derivatives \(I_x\) and \(I_y\), optionally after blurring the image (\(\sigma_D\)).</li>
           <li>Compute the entries of \(M\) as products of the derivatives: \(I_x^2\), \(I_y^2\), \(I_x I_y\).</li>
-          <li>Filter each product with a Gaussian \(g\) of width \(\sigma\): this is the window function \(w\).</li>
+          <li>Filter each product with a Gaussian \(g\) of width \(\sigma_I\): this is the window function \(w\).</li>
           <li>Compute the cornerness with element-wise products \(\odot\):</li>
         </ol>
         $$ C = g(I_x^2) \odot g(I_y^2) - g(I_x \odot I_y)^2 - \alpha \left[ g(I_x^2) + g(I_y^2) \right]^2 $$
@@ -166,7 +166,7 @@
 
         <h2>The ellipses</h2>
         <p>
-          The red ellipse at the selected pixel is a line of constant \([u \;\, v] \, M \, [u \;\, v]^\top\). Its
+          The highlighted ellipse at the selected pixel is a line of constant \([u \;\, v] \, M \, [u \;\, v]^\top\). Its
           axes point along the eigenvectors and are proportional to \(\lambda^{-1/2}\): small and round at corners,
           long and thin along edges, and huge (clipped here) in flat regions. Turn on the grid to see the ellipses all
           over the image.
@@ -181,8 +181,8 @@
           <li>Select a pixel on a straight side of a rectangle and one on a corner, and compare their points in the eigenvalue plane and their ellipses.</li>
           <li>Look at the cornerness \(C\): corners are bright spots, while edges are dark, negative lines.</li>
           <li>Increase \(\alpha\) towards 0.25: the corner region in the plane narrows towards the diagonal, and corners whose eigenvalues differ a lot drop out.</li>
-          <li>Add noise with \(\sigma_n = 0.05\) and set the threshold to 0: hundreds of local maxima appear in the flat regions. A threshold of 0.01 brings back the corners of the clean image.</li>
-          <li>Increase the window \(\sigma\) to 5: the window now covers several squares of the checkerboard, and only its inner corners remain.</li>
+          <li>Add noise with \(\sigma_n = 0.05\) and set the threshold to 0: many local maxima appear in the flat regions. Raising the threshold removes them again and leaves the corners.</li>
+          <li>Increase the window \(\sigma\) to its maximum: the window now covers several squares of the checkerboard, and the detected corners change.</li>
           <li>Set the blur \(\sigma_D\) to 0 with noise: the derivatives get much noisier, but the Gaussian window still averages most of it away.</li>
           <li>Turn on the ellipses on a grid: along the sides of the shapes they are long and thin and follow the edge, on the checkerboard they are small and round.</li>
         </ul>

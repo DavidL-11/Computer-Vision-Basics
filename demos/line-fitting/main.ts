@@ -10,7 +10,7 @@ import { FitView } from './fitView';
 import '../../src/shared/styles/demo.css';
 import './line-fitting.css';
 
-initPage({ title: 'Line fitting', chapterId: 'calibration' });
+initPage({ title: 'Line fitting: vertical vs total least squares', chapterId: 'calibration' });
 
 const PRESETS: Preset[] = ['noisy line', 'steep line', 'vertical line', 'one outlier', 'two clusters'];
 const DEG = Math.PI / 180;

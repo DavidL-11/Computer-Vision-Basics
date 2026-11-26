@@ -14,7 +14,7 @@ import { WorldView } from './worldView';
 import '../../src/shared/styles/demo.css';
 import './epipolar-geometry.css';
 
-initPage({ title: 'Two-view geometry', chapterId: 'epipolar-geometry' });
+initPage({ title: 'Two-view geometry & epipolar lines', chapterId: 'epipolar-geometry' });
 
 const intrinsics = (f: number) => ({ fx: f, fy: f, u0: IMAGE_WIDTH / 2, v0: IMAGE_HEIGHT / 2, skew: 0 });
 const look0 = lookAtAngles(C0, SCENE_CENTER);

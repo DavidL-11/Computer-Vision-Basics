@@ -56,10 +56,11 @@
           with one value for gray images or three for color. A digital image stores this function only on a regular
           grid, and only with a finite set of values:
         </p>
-        $$ I[i, j] = Q\big(f(i \cdot s, \; j \cdot s)\big) $$
+        $$ I[j, i] = Q\Big(f\big((i + \tfrac{1}{2})\, s, \; (j + \tfrac{1}{2})\, s\big)\Big) $$
         <p>
-          Here \(s\) is the distance between samples and \(Q\) is the quantizer. The image is then a matrix of
-          integers: row \(j\), column \(i\), with the origin in the top-left corner.
+          Here \(s\) is the distance between samples, \(f(x, y)\) is evaluated at the center of cell \((i, j)\) and
+          \(Q\) is the quantizer. The image is then a matrix of integers: row \(j\), column \(i\), with the origin in
+          the top-left corner.
         </p>
 
         <h2>Sampling</h2>

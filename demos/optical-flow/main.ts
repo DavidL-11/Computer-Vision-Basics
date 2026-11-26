@@ -365,7 +365,7 @@ function renderValues(s: Scene, f: Frames, p: ReturnType<typeof patchAt>, patchE
       <div class="value-block">
         <h3>Regularized at (${state.x}, ${state.y})</h3>
         ${eq(`\\bar{\\mathbf{u}}_i = ${texTuple([mu, mv], 3)},\\quad (I_x, I_y) = ${texTuple([ix, iy], 3)},\\quad c_i = ${fmt(c, 3)}`)}
-        ${eq(`\\bar{\\mathbf{u}}_i - (I_x, I_y)\\, \\frac{I_x \\bar u_i + I_y \\bar v_i + c_i}{\\alpha^2 n + I_x^2 + I_y^2} = ${texTuple([mu - ix * k, mv - iy * k], 3)}`)}
+        ${eq(`\\bar{\\mathbf{u}}_i - (I_x, I_y)\\, \\frac{I_x \\bar u_i + I_y \\bar v_i + c_i}{\\alpha^2 m_i + I_x^2 + I_y^2} = ${texTuple([mu - ix * k, mv - iy * k], 3)}`)}
         ${eq(`\\mathbf{u}_i = ${texTuple([reg.u[i], reg.v[i]], 3)},\\quad \\|\\mathbf{u}_i - \\mathbf{u}^*\\| = \\htmlClass{result}{${fmt(regEpe[i], 2)}}\\ \\text{px}`)}
         <p class="small">After enough iterations, every vector satisfies the update formula with its current neighbors.</p>
         ${eq(`E = ${fmt(e.data, 2)} + ${sci(a2, 2)} \\cdot ${fmt(e.smooth, 0)} = \\htmlClass{result}{${fmt(e.data + a2 * e.smooth, 2)}}`)}

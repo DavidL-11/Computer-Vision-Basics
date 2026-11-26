@@ -49,7 +49,7 @@
             <figcaption>
               <span class="view-title">Scene and cameras</span>
               <span class="view-hint legend">
-                <span class="key" style="--key: var(--viz-object)">baseline \(C_0 C_1\)</span>
+                <span class="key" style="--key: var(--viz-object)">baseline \(T\)</span>
                 <span class="key" style="--key: var(--viz-ray)">rays through \(X\)</span>
                 <span class="key" style="--key: var(--accent)">epipolar plane and lines</span>
                 <span>drag to orbit, scroll to zoom</span>
@@ -74,7 +74,7 @@
           <strong>epipolar plane</strong> through \(C_0\), \(C_1\) and \(X\):
         </p>
         <ul>
-          <li>The <strong>baseline</strong> \(B\) is the line through the two camera centers. It lies in every epipolar plane.</li>
+          <li>The <strong>baseline</strong> \(T\) is the line through the two camera centers \(C_0\) and \(C_1\). It lies in every epipolar plane.</li>
           <li>The <strong>epipoles</strong> \(e_0\) and \(e_1\) are where the baseline meets the image planes. \(e_0\) is the image of \(C_1\) in camera 0, and \(e_1\) is the image of \(C_0\) in camera 1.</li>
           <li>The <strong>epipolar lines</strong> \(l_0\) and \(l_1\) are where the epipolar plane cuts the image planes. They contain \(x_0\) and \(x_1\) and the epipoles.</li>
         </ul>
@@ -115,9 +115,9 @@
           points is their cross product, and the cross product with \(e_1\) is a matrix product with the anti-symmetric
           matrix \([e_1]_\times\):
         </p>
-        $$ l_1 = e_1 \times P_1 P_0^+ x_0 = \underbrace{[e_1]_\times P_1 P_0^+}_{F}\, x_0, \qquad [e]_\times = \begin{bmatrix} 0 & -e_2 & e_1 \\ e_2 & 0 & -e_0 \\ -e_1 & e_0 & 0 \end{bmatrix} $$
+        $$ l_1 = e_1 \times P_1 P_0^+ x_0 = \underbrace{[e_1]_\times P_1 P_0^+}_{F}\, x_0, \qquad [v]_\times = \begin{bmatrix} 0 & -v_3 & v_2 \\ v_3 & 0 & -v_1 \\ -v_2 & v_1 & 0 \end{bmatrix} $$
         <p>
-          (here \(e = (e_0, e_1, e_2)^\top\) are the three components of one epipole). The
+          (\([v]_\times\) is the cross-product matrix of any 3-vector \(v\), with \([v]_\times m = v \times m\); some texts print it with the opposite sign, which only flips the sign of \(F\)). The
           <strong>fundamental matrix</strong> \(F\) is a linear map from points in image 0 to lines in image 1, and it
           contains the intrinsic and extrinsic parameters of both cameras. Since \(x_1\) lies on \(l_1\):
         </p>
@@ -130,7 +130,7 @@
 
         <h2>\(F\) is singular</h2>
         <p>
-          \([e_1]_\times\) has rank 2, because \([e_1]_\times e_1 = e_1 \times e_1 = 0\). So \(F\) has rank 2 too, and
+          \([e_1]_\times\) has rank 2, because \([e_1]_\times e_1 = e_1 \times e_1 = 0\). So \(F\) has rank 2 too (for \(P_1 P_0^+\) of full rank), and
           \(\det F = 0\). Geometrically, \(F\) maps a 2D family of points to a 1D family of lines, the pencil through
           \(e_1\): every line \(F x_0\) contains \(e_1\), i.e. \(e_1^\top F = 0\). The epipole \(e_0\) itself has no
           epipolar line, \(F e_0 = 0\): the ray through \(e_0\) is the baseline, which camera 1 sees as the single point

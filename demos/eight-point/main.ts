@@ -68,7 +68,7 @@ const values = document.getElementById('values')!;
 /** An epipole as a pixel, or its direction if it is at infinity. */
 function texEpipole(e: Vec3): string {
   const p = toPixel(e);
-  return p ? `(${fmt(p[0], 0)},\ ${fmt(p[1], 0)})` : '\text{at infinity}';
+  return p ? `(${fmt(p[0], 0)},\ ${fmt(p[1], 0)})` : '\\text{at infinity}';
 }
 
 function update(): void {

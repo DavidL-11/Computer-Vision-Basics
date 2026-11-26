@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Interactive DLT camera calibration: estimate the projection matrix M from a 3D target with Ax = b or Ax = 0 (SVD), factor it with the RQ decomposition into K and R, recover t = K⁻¹m₄ and the camera center C = −Q⁻¹m₄." />
-    <title>DLT camera calibration: estimate M, K, R, t and C · Computer Vision Basics</title>
+    <title>DLT calibration: estimate M, K, R, t and C · Computer Vision Basics</title>
   </head>
   <body>
     <main class="demo-page">
       <section class="demo-intro">
-        <h1>DLT camera calibration</h1>
+        <h1>DLT calibration</h1>
         <p class="lead">
           Calibrating a camera means estimating its intrinsics \(K\) and pose \([R \mid t]\). Photograph a target with
           known 3D geometry, find its corners in the image, and the projection matrix \(M = K[R \mid t]\) follows from a
@@ -85,7 +85,7 @@
         <p>
           and likewise for \(v\). \(M\) has 12 entries, but like every projective matrix it is only defined up to
           scale, which leaves 11 unknowns. Each point gives two equations, so 5.5 points determine \(M\): at least 6
-          are needed. More points make the system overdetermined, and least squares finds the \(M\) that fits them best,
+          are needed, and they must not all lie in one plane. More points make the system overdetermined, and least squares finds the \(M\) that fits them best,
           which makes the result robust to errors in the measured corners.
         </p>
 
@@ -115,7 +115,7 @@
           The target must not be flat. All points of one plane satisfy a linear equation, so adding any multiple of that
           equation to a row of \(M\) changes nothing for them: three extra directions besides the scale. Four singular
           values drop to zero, and the solution is an arbitrary vector of this four-dimensional null space rather than
-          \(K[R \mid t]\). For the board in the plane \(Y = 0\), the columns of \(m_{12}\), \(m_{22}\) and \(m_{32}\)
+          \(K[R \mid t]\). For the board in the plane \(Y = 0\), the columns of \(A\) that belong to \(m_{12}\), \(m_{22}\) and \(m_{32}\)
           are all zero, and a vector with only \(m_{32} = 1\) satisfies every equation as \(0 = 0\), while sending every
           point to \(w = 0\). That is why the rig has two boards.
         </p>

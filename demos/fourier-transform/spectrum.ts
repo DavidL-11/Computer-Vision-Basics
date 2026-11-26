@@ -49,7 +49,7 @@ export interface Component {
   magnitude: number;
   phase: number;
   /**
-   * Amplitude A of the cosine A·cos(2π(ux + vy)/N + φ) that F(u, v) and F(−u, −v) contribute to the image together:
+   * Cosine height A (not the lecture's "amplitude", which is |F|) of the cosine A·cos(2π(ux + vy)/N + φ) that F(u, v) and F(−u, −v) contribute to the image together:
    * 2|F|/N², or |F|/N² where (u, v) and (−u, −v) are the same coefficient (DC and Nyquist).
    */
   amplitude: number;

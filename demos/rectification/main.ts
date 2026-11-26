@@ -13,7 +13,7 @@ import { TopView } from './topView';
 import '../../src/shared/styles/demo.css';
 import './rectification.css';
 
-initPage({ title: 'Rectification', chapterId: 'stereo' });
+initPage({ title: 'Vergence & rectification', chapterId: 'stereo' });
 
 const COLORS = { nearer: '--viz-points', farther: '--accent', zero: '--viz-highlight' };
 
@@ -32,7 +32,7 @@ ui.toolbar().addResetButton(() => {
   schedule();
 });
 const top = ui.panel('top-view');
-top.addBinding(state, 'c', { label: 'baseline c (m)', min: 0.1, max: 1, step: 0.01 });
+top.addBinding(state, 'c', { label: 'baseline T (m)', min: 0.1, max: 1, step: 0.01 });
 top.addBinding(state, 'theta', { label: 'vergence angle θ (°)', min: 0, max: 30, step: 0.5 });
 ui.panel('original-view').addBinding(state, 'lines', { label: 'epipolar lines', options: { 'selected point': 'selected', 'all points': 'all' } });
 
@@ -143,7 +143,7 @@ function renderValues(g: ReturnType<typeof geometry>, D: number, X: Vec3, xL: Ve
     <div class="value-grid">
       <div class="value-block">
         <h3>Vergence</h3>
-        ${eq(Number.isFinite(D) ? `D = \\frac{c}{2 \\tan(\\theta / 2)} = \\frac{${fmt(state.c, 2)}}{2 \\tan(${fmt(state.theta / 2, 2)}^\\circ)} = \\htmlClass{result}{${fmt(D, 2)}}\\ \\text{m}` : `\\theta = 0:\\ \\text{parallel axes, fixation at infinity}`)}
+        ${eq(Number.isFinite(D) ? `D = \\frac{T}{2 \\tan(\\theta / 2)} = \\frac{${fmt(state.c, 2)}}{2 \\tan(${fmt(state.theta / 2, 2)}^\\circ)} = \\htmlClass{result}{${fmt(D, 2)}}\\ \\text{m}` : `\\theta = 0:\\ \\text{parallel axes, fixation at infinity}`)}
         ${eq(`H_L = K R_\\text{rect} R_L^\\top K^{-1} = ${texMatrix(chunk(g.H[0]), 3)}`)}
       </div>
       <div class="value-block">
@@ -152,7 +152,7 @@ function renderValues(g: ReturnType<typeof geometry>, D: number, X: Vec3, xL: Ve
         ${eq(`d = x_L - x_R = \\htmlClass{result}{${fmt(d, 1)}}\\ \\text{px},\\quad y_L - y_R = ${fmt(xL[1] - xR[1], 1)}\\ \\text{px}`)}
         <p class="small">${d > 0.5 ? 'Positive' : d < -0.5 ? 'Negative' : 'Zero'} disparity: the point is ${where}.</p>
         ${eq(`\\text{rectified: } \\mathbf{x}_L = ${texTuple(rL, 1)},\\ \\mathbf{x}_R = ${texTuple(rR, 1)}`)}
-        ${eq(`d = ${fmt(rL[0] - rR[0], 1)}\\ \\text{px} = \\frac{f\\,c}{Z} = \\frac{${fmt(INTRINSICS.fx, 0)} \\cdot ${fmt(state.c, 2)}}{${fmt(depth, 2)}},\\quad y_L - y_R = ${fmt(rL[1] - rR[1], 1)}\\ \\text{px}`)}
+        ${eq(`d = ${fmt(rL[0] - rR[0], 1)}\\ \\text{px} = \\frac{f\\,T}{Z} = \\frac{${fmt(INTRINSICS.fx, 0)} \\cdot ${fmt(state.c, 2)}}{${fmt(depth, 2)}},\\quad y_L - y_R = ${fmt(rL[1] - rR[1], 1)}\\ \\text{px}`)}
       </div>
     </div>`;
 }

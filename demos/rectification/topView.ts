@@ -142,7 +142,7 @@ export class TopView {
     ctx.fillStyle = cssColor('--fg-muted');
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillText(`c = ${s.c.toFixed(2)} m, θ = ${s.theta.toFixed(1)}°`, width / 2, bottom + 8);
+    ctx.fillText(`T = ${s.c.toFixed(2)} m, θ = ${s.theta.toFixed(1)}°`, width / 2, bottom + 8);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = cssColor('--fg-faint');

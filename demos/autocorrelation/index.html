@@ -111,7 +111,9 @@
         $$ E(u, v) = \sum_{x, y} w(x, y) \left[ I(x + u, y + v) - I(x, y) \right]^2 $$
         <p>
           The window function \(w\) is 1 inside the window and 0 outside (box), or a Gaussian that weights the center
-          more. Here its weights sum to 1, so the values don't depend on the window size. Small values mean that the
+          more (here with \(\sigma = r / 2\) for the window radius \(r\)). Its weights sum to 1, so the values don't depend
+          on the window size. \(E\) is a weighted sum of squared differences; the lecture calls it the autocorrelation
+          because it measures how well the window correlates with its shifted copy. Small values mean that the
           shifted window looks like the original one (high correlation, black), large values that it looks different
           (white). The shape of \(E\) tells the three cases apart:
         </p>
@@ -135,7 +137,7 @@
            \begin{bmatrix} u \\ v \end{bmatrix} $$
         <p>
           \(E(0, 0) = 0\) and, since this is a minimum, the first derivatives vanish as well. Only the quadratic term
-          remains. The same result follows from the first-order expansion of the image,
+          remains, and since the Hessian of \(E\) at the origin is \(2M\), the factor \(\tfrac{1}{2}\) is absorbed. The same result follows from the first-order expansion of the image,
           \(I(x + u, y + v) \approx I(x, y) + I_x u + I_y v\):
         </p>
         $$ E(u, v) \approx \sum_{x, y} w(x, y) \left[ I_x u + I_y v \right]^2 = \begin{bmatrix} u & v \end{bmatrix} M \begin{bmatrix} u \\ v \end{bmatrix},
@@ -143,7 +145,7 @@
         <p>
           The <strong>second moment matrix</strong> \(M\) only needs the image derivatives, here central differences,
           and no shifted copies of the window. Compare the two maps: near the center they agree, further out
-          \(E\) levels off while the parabola keeps growing, because the derivatives only describe the image close to
+          \(E\) typically levels off at the contrast between the structures while the parabola keeps growing, because the derivatives only describe the image close to
           the pixel.
         </p>
 

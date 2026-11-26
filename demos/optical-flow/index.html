@@ -161,10 +161,10 @@
           \(I_1(\mathbf{x}_i + \mathbf{u}_i) - I_0(\mathbf{x}_i) \approx I_x u_i + I_y v_i + c_i\), with the gradient
           \((I_x, I_y)\) of \(I_1\) at \(\mathbf{x}_i + \mathbf{u}^0_i\) and
           \(c_i = I_1(\mathbf{x}_i + \mathbf{u}^0_i) - I_0(\mathbf{x}_i) - I_x u^0_i - I_y v^0_i\). Setting the
-          derivatives with respect to \(u_i\) and \(v_i\) to zero, with the mean \(\bar{\mathbf{u}}_i\) of the \(n\)
-          neighbors held fixed, gives
+          derivatives with respect to \(u_i\) and \(v_i\) to zero, with the mean \(\bar{\mathbf{u}}_i\) of the \(m_i\)
+          neighbors (four, fewer at the border) held fixed, gives
         </p>
-        $$ u_i = \bar u_i - I_x \frac{I_x \bar u_i + I_y \bar v_i + c_i}{\alpha^2 n + I_x^2 + I_y^2}, \qquad v_i = \bar v_i - I_y \frac{I_x \bar u_i + I_y \bar v_i + c_i}{\alpha^2 n + I_x^2 + I_y^2} $$
+        $$ u_i = \bar u_i - I_x \frac{I_x \bar u_i + I_y \bar v_i + c_i}{\alpha^2 m_i + I_x^2 + I_y^2}, \qquad v_i = \bar v_i - I_y \frac{I_x \bar u_i + I_y \bar v_i + c_i}{\alpha^2 m_i + I_x^2 + I_y^2} $$
         <p>
           Each vector is the average of its neighbors, corrected along the gradient by how badly that average fits the
           brightness. Repeating this for all pixels spreads information across the image one pixel per sweep, so filling

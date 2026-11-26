@@ -59,7 +59,7 @@ toolbar.addResetButton(() => {
 const pairControls = ui.panel('pair-view');
 const transformFolder = pairControls.addFolder({ title: 'Image B' });
 transformFolder.addBinding(state, 'angle', { label: 'rotation θ (°)', min: -180, max: 180, step: 1 });
-transformFolder.addBinding(state, 'scale', { label: 'scale s', min: 0.5, max: 2, step: 0.01 });
+transformFolder.addBinding(state, 'scale', { label: 'image scale', min: 0.5, max: 2, step: 0.01 });
 transformFolder.addBinding(state, 'gain', { label: 'contrast α', min: 0.5, max: 1.5, step: 0.01 });
 transformFolder.addBinding(state, 'noise', { label: 'noise σₙ', min: 0, max: 0.1, step: 0.005 });
 pairControls.addFolder({ title: 'Display' }).addBinding(state, 'show', { label: 'show matches', options: { accepted: 'accepted', rejected: 'rejected', all: 'all' } });

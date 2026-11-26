@@ -73,9 +73,9 @@
         <p>
           In the simple stereo setup the optical axes are parallel and meet only at infinity. Human eyes instead turn
           towards the point they look at, the <strong>fixation point</strong>. With the eyes or cameras a distance
-          \(c\) apart and the angle \(\theta\) between their axes, the fixation point lies at the distance
+          \(T\) apart and the angle \(\theta\) between their axes, the fixation point lies at the distance
         </p>
-        $$ D = \frac{c}{2 \tan(\theta / 2)} $$
+        $$ D = \frac{T}{2 \tan(\theta / 2)} $$
         <p>
           A large angle means a near point, a small angle a far one. The angle changes quickly only for near points,
           which is why vergence helps human depth perception only up to about 2–2.5 m; beyond that we rely on other
@@ -83,7 +83,7 @@
         </p>
         <p>
           The fixation point appears at the same position in both images, so its disparity is zero. A point nearer than
-          the fixation point is seen further outward in each image and has a <em>positive</em> disparity
+          the fixation point is shifted towards the other camera in each image (inward) and has a <em>positive</em> disparity
           \(d = x_L - x_R > 0\); a farther point a <em>negative</em> one. In the top view, all points with zero
           disparity lie on the circle through both centers and the fixation point.
         </p>
@@ -106,7 +106,7 @@
           \(R_\text{rect}\) into the rectified camera, and \(K\) back into a pixel. Afterwards the epipoles lie at
           infinity, all epipolar lines are horizontal, and corresponding points share their row. The search for a match
           becomes a search along a scanline, and the depth follows from
-          <a href="../stereo-depth/">\(Z = f\,c / d\)</a> with only positive disparities.
+          <a href="../stereo-depth/">\(Z = f\,T / d\)</a> with only positive disparities.
         </p>
         <p>
           The warp stretches the images into trapezoids, and the stretching grows with the angle between the views.

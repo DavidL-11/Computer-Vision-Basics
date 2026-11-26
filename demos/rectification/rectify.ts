@@ -3,8 +3,8 @@
  *
  * Conventions:
  *  - World frame right-handed with Z up; camera frames as in OpenCV (x right, y down, z forward), see camera.ts.
- *  - The two cameras sit at X = ∓c/2 at the same height and are both turned inwards by θ/2 (vergence angle θ), so
- *    their optical axes meet at the fixation point at the distance D = c / (2 tan(θ/2)) straight ahead.
+ *  - The two cameras sit at X = ∓T/2 at the same height and are both turned inwards by θ/2 (vergence angle θ), so
+ *    their optical axes meet at the fixation point at the distance D = T / (2 tan(θ/2)) straight ahead.
  *  - Rectification turns both cameras, about their centers, to one common orientation R_rect: x along the baseline,
  *    z along the mean viewing direction made perpendicular to the baseline. A pixel x of camera i moves to
  *    H_i x with H_i = K R_rect R_iᵀ K⁻¹, a homography, since only the orientation changes.

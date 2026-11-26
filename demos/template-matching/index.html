@@ -70,11 +70,13 @@
         <p>Subtract the mean \(\bar f\) of the template first, so that the filter sums to 0:</p>
         $$ h[m, n] = \sum_{k, l} \big( f[k, l] - \bar f \big) \, I[m + k, n + l] $$
         <p>
+          This is the same as subtracting the mean of the whole image from \(I\) first, because the weights sum to 0.
           Flat areas now give 0, whatever their brightness. The score still grows with the contrast of the image, so a
           strong edge can beat a faint but exact match.
         </p>
 
         <h2>Sum of squared differences</h2>
+        <p>The last two scores, SSD and NCC, go beyond plain and zero-mean correlation.</p>
         $$ h[m, n] = \sum_{k, l} \big( I[m + k, n + l] - f[k, l] \big)^2 $$
         <p>
           Here smaller is better, and 0 means an exact copy; the score map shows \(-h\), so that good matches are
@@ -95,8 +97,8 @@
           \(-1 \le h \le 1\). The normalization removes linear changes of brightness and contrast (bias and gain),
           \(I \to \alpha I + \beta\) with \(\alpha &gt; 0\), so it also works when exposure or lighting differ. An
           inverted copy gives \(-1\). For a flat patch without any variation the denominator is 0 and the score is
-          undefined; here it is set to 0. NCC is the slowest of the four, since the mean and norm of every image patch
-          are needed, but usually the most reliable.
+          undefined; here it is set to 0. NCC needs extra sums over every image patch (integral images make them
+          cheap), and it is usually the most reliable of the four.
         </p>
 
         <h2>Finding the matches</h2>

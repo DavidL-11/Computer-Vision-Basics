@@ -9,7 +9,7 @@ import { eq, fmt } from '../../src/shared/tex';
 import { alias, enlarge, gaussianResponse, nyquist, replicas, sampleTimes, signal, subsample } from './aliasing';
 import '../../src/shared/styles/demo.css';
 
-initPage({ title: 'Aliasing & Moiré', chapterId: 'frequency' });
+initPage({ title: 'Aliasing & moiré', chapterId: 'frequency' });
 
 const W = 320;
 const H = 240;

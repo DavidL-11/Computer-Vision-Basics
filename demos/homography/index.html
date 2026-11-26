@@ -66,7 +66,7 @@
 
         <h2>Solving \(Ah = 0\) with the SVD</h2>
         <p>
-          \(h = 0\) always solves the system, so we look for the unit vector \(h\) that makes \(|Ah|\) smallest: the
+          Here \(h\) is the vector of all nine entries (not the single entry \(h\) of \(H\)). \(h = 0\) always solves the system, so we look for the unit vector \(h\) that makes \(|Ah|\) smallest: the
           right singular vector of the smallest singular value (see the <a href="../svd/">SVD</a> and
           <a href="../line-fitting/">total least squares</a>). Four points give 8 equations for 9 unknowns, so \(A\) is
           8 × 9 and there is always a direction with \(Ah = 0\) exactly: the ninth column of \(V\). It fixes \(H\) up to
@@ -76,7 +76,7 @@
         </p>
         <p>
           Not every set of four points works. If three of the corners lie on one line, no invertible projective map can
-          send them to three corners of a rectangle. The best \(h\) is then a singular \(H\), which squashes the plane.
+          send them to three corners of a rectangle. Then \(A\) has rank below 8, \(h\) is no longer unique, and every solution is a singular \(H\), which squashes the plane.
         </p>
 
         <h2>Rectification by inverse mapping</h2>

@@ -89,8 +89,8 @@
         <p>
           All other maps get the 2 × 2 matrix in the top left corner of a 3 × 3 matrix, and a sequence of
           transformations becomes a single product. The order matters: in \(H = T\,R\,\mathit{Sh}\,S\,\mathit{Mi}\,P\)
-          the rightmost factor acts first. Here the point is mirrored and scaled first, then sheared, rotated about the
-          origin and finally translated.
+          the rightmost factor acts first: the perspective part \(P\), then the mirror and the scaling, then the shear, the
+          rotation about the origin and finally the translation.
         </p>
 
         <h2>Affine transformations</h2>
@@ -119,7 +119,8 @@
           <li>
             Parallel lines do not necessarily remain parallel. All lines with direction \(d\) contain the point at
             infinity \((d_x, d_y, 0)^\top\), so their images meet at \(H (d_x, d_y, 0)^\top\). Its \(w' = g d_x + h d_y\)
-            is 0 for affine maps, but otherwise it is a finite point: the
+            is 0 for affine maps, and for a projective map for exactly those directions with \(g d_x + h d_y = 0\). For every
+            other direction it is a finite point: the
             <a href="../vanishing-points/">vanishing point</a> of that direction.
           </li>
           <li>Ratios are not preserved: the image of the midpoint is no longer the midpoint of the image segment.</li>

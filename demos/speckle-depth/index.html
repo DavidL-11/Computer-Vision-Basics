@@ -99,13 +99,13 @@
           Window matching in <a href="../scanline-matching/">stereo</a> needs texture, and many surfaces have none:
           in this scene, every surface has a single color. A <em>speckle</em> projector solves this by adding texture: a
           laser shines through a diffuser and throws a fixed pattern of thousands of random dots, usually in the near
-          infrared, so that people do not see it. The pattern is random, so every window of it is different from every
-          other window along the row, and a single camera image is enough. This is how the first Kinect worked.
+          infrared, so that people do not see it. The pattern is random, so almost every window of it differs from the
+          other windows along the row, and a single camera image is enough. This is how the first Kinect worked.
         </p>
 
         <h2>A reference image instead of a second camera</h2>
         <p>
-          The projector sits a baseline \(b\) beside the camera, with a parallel optical axis. Its dots therefore move
+          The projector sits a baseline \(b\) beside the camera (the \(T\) of stereo), with a parallel optical axis. Its dots therefore move
           only along the rows, just like the pixels of a rectified stereo pair. Instead of a second image, the device
           stores one picture of the dots on a plane at a known depth \(z_0\), taken during calibration. A point at depth
           \(z\) shows the dots shifted by

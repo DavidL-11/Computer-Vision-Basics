@@ -68,7 +68,7 @@
         <div class="workspace">
           <div class="views">
             <figure class="view card view-wide">
-              <figcaption><span class="view-title">Gamma adjustment \(v \to v^\gamma\)</span> <span class="view-hint">applied per channel and to luma only</span></figcaption>
+              <figcaption><span class="view-title">Gamma adjustment \(v \to v^{1/\gamma}\)</span> <span class="view-hint">applied per channel and to luma only</span></figcaption>
               <div class="view-body">
                 <div class="view-main">
                   <div class="image-row">
@@ -99,11 +99,11 @@
 
         <h2>Why encode?</h2>
         <p>
-          Our perception of brightness is far from linear: we notice small differences between dark tones much more
-          easily than between bright ones. Encoding with \(v = I^{1/2.2}\) spreads the 256 levels of an 8-bit image
-          roughly evenly in <em>perceived</em> brightness, with many levels for dark tones and fewer for bright ones.
-          With 8 bits of linear intensity, dark gradients would show visible bands, while many of the bright levels
-          would be wasted. Historically the curve also matched the response of CRT displays.
+          The curve comes from the response of CRT displays, whose light output is a power law of the input voltage.
+          It does not model the eye, whose response to intensity is closer to a logarithm. It does, however, give
+          many levels to dark tones, where we notice small differences easily, and fewer to bright ones. With 8 bits
+          of linear intensity, dark gradients would show visible bands, while many of the bright levels would be
+          wasted.
         </p>
 
         <h2>Medium gray</h2>
@@ -120,8 +120,8 @@
 
         <h2>Linear vs encoded</h2>
         <p>
-          Light adds up linearly. Any operation that mixes light (blurring, resizing, anti-aliasing, blending two
-          images, computing a camera's exposure) must therefore work on linear intensities:
+          Light adds up linearly. An operation that mixes light (blurring, resizing, anti-aliasing, blending two
+          images) should therefore work on linear intensities:
         </p>
         $$ \text{decode} \;\to\; \text{process} \;\to\; \text{encode} $$
         <p>
@@ -132,16 +132,21 @@
 
         <h2>Adjusting gamma</h2>
         <p>
-          Raising values to a power \(\gamma\) is also a common tone adjustment: \(\gamma &lt; 1\) brightens the
-          shadows, \(\gamma &gt; 1\) darkens them. Applied to each channel separately, it changes the ratios between R,
-          G and B, so colors shift and saturation changes. Applied to the luma only, the three channels are scaled by
-          the same factor and the colors keep their hue:
+          Gamma correction maps a value \(x\) to \(x' = x^{1/\gamma}\): \(\gamma &gt; 1\) brightens the shadows (\(\gamma
+          = 2.2\) is the encoding of the previous section), \(\gamma &lt; 1\) darkens them. Applied to each channel
+          separately, it changes the ratios between R, G and B, so colors shift and saturation changes. Applied to the
+          luma only, the three channels are scaled by the same factor and the colors keep their hue:
         </p>
-        $$ (R, G, B) \;\to\; \frac{Y'^{\,\gamma}}{Y'} \, (R, G, B), \qquad Y' = 0.299\,R + 0.587\,G + 0.114\,B $$
+        $$ (R, G, B) \;\to\; \frac{Y'^{\,1/\gamma}}{Y'} \, (R, G, B), \qquad Y' = 0.299\,R + 0.587\,G + 0.114\,B $$
         <p>
           Channels that would exceed 1 are clipped. This is often described as applying gamma to the
           <em>luminance</em> only. Strictly, a weighted sum of encoded values like \(Y'\) is the <em>luma</em>;
           luminance would be computed from linear light, \(Y = 0.2126\,R + 0.7152\,G + 0.0722\,B\) on decoded values.
+        </p>
+        <p>
+          Luma-only adjustment is a choice for image enhancement. The sRGB encoding itself acts on each channel
+          separately by definition, so encoding and decoding must stay per channel. Nor is linear light always the
+          better space: for some tasks, such as hue rotation or recognition, the non-linear values work better.
         </p>
 
         <h2>Try this</h2>
@@ -151,8 +156,8 @@
           <li>Blur the colored lights. In encoded values, red and green stripes blend into a dark band and the white lines almost vanish; in linear light the average is a bright yellow and the lines stay visible as a glow.</li>
           <li>Look at the blue and yellow checkerboard: encoded blurring makes it a dull gray, linear blurring a lighter gray.</li>
           <li>Blur the landscape with a small σ. Both versions look similar in smooth areas; the differences appear at high-contrast edges such as the fence.</li>
-          <li>Set \(\gamma = 0.3\) and compare the gamma adjustments: per channel washes out the colors, luma only keeps them saturated.</li>
-          <li>Try \(\gamma = 2.5\) on the landscape. Per channel makes the colors more saturated, because the weaker channels drop faster than the strongest one.</li>
+          <li>Set \(\gamma = 3\) and compare the gamma adjustments: per channel washes out the colors, luma only keeps them saturated.</li>
+          <li>Try \(\gamma = 0.5\) on the landscape. Per channel makes the colors more saturated, because the weaker channels drop faster than the strongest one.</li>
         </ul>
       </article>
     </main>

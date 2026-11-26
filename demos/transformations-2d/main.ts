@@ -172,6 +172,8 @@ function texH(H: Mat3): string {
 const FAMILIES: Record<Family, string> = {
   identity: 'identity: nothing changes',
   translation: 'translation: 2 DOF',
+  rigid: 'rigid (rotation and translation): 3 DOF',
+  similarity: 'similarity (with uniform scaling): 4 DOF',
   linear: 'linear: 4 DOF',
   affine: 'affine: 6 DOF',
   projective: 'projective: 8 DOF (9 entries, up to scale)',
