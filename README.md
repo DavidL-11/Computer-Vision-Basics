@@ -3,11 +3,11 @@
 [![Live demos](https://img.shields.io/badge/demos-live-2ea44f?logo=githubpages&logoColor=white)](https://vision.lurz.dev/)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/DavidL-11/Computer-Vision-Basics/deploy.yml?branch=main&label=deploy&logo=githubactions&logoColor=white)](https://github.com/DavidL-11/Computer-Vision-Basics/actions/workflows/deploy.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/DavidL-11/Computer-Vision-Basics/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/DavidL-11/Computer-Vision-Basics?logo=github&color=yellow)](https://github.com/DavidL-11/Computer-Vision-Basics/stargazers)
 
 Interactive computer vision fundamentals: **https://vision.lurz.dev/**
 
-If you found this repository useful, please consider starring it on GitHub.
+Unofficial study aid, roughly aligned with the *Computer Vision* lecture at FAU Erlangen-Nürnberg. Not affiliated
+with or endorsed by FAU.
 
 ## Available demos
 
@@ -29,7 +29,7 @@ If you found this repository useful, please consider starring it on GitHub.
 
 ### 3. Frequency Domain
 
-- [Aliasing & Moiré](https://vision.lurz.dev/demos/aliasing/)
+- [Aliasing & moiré](https://vision.lurz.dev/demos/aliasing/)
 - [Fourier series](https://vision.lurz.dev/demos/fourier-series/)
 - [2D Fourier transform](https://vision.lurz.dev/demos/fourier-transform/)
 - [Magnitude vs phase](https://vision.lurz.dev/demos/magnitude-phase/)

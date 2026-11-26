@@ -13,7 +13,8 @@
         <p class="lead">
           Pixel values are not proportional to light. A value of 128 is not half as bright as 255; it emits only about
           a fifth of the light. Images are stored <strong>gamma-encoded</strong>, and every operation that models light
-          has to decode them first. See how much this matters.
+          has to decode them first. Blurring or averaging encoded values gives visibly wrong results, as the second
+          part shows.
         </p>
       </section>
 

@@ -34,19 +34,19 @@ export const chapters: Chapter[] = [
       {
         title: 'Sampling & quantization',
         description:
-          'Reduce the resolution and bit depth of an image and watch blocks and banding appear, with the intensity profile of a row and the storage it needs.',
+          'Reduce the resolution and bit depth of an image and watch blocks and banding appear.',
         slug: 'sampling-quantization',
       },
       {
         title: 'Bayer pattern & demosaicing',
         description:
-          'See the raw RGGB mosaic of a color sensor, why green is sampled twice, and compare nearest-neighbor and bilinear demosaicing and their artifacts.',
+          'See the raw RGGB mosaic of a color sensor and compare nearest-neighbor and bilinear demosaicing.',
         slug: 'bayer-demosaicing',
       },
       {
         title: 'Color space explorer',
         description:
-          'Split an image into RGB, HSV, YCbCr and L*a*b* channels, inspect picked colors in every space and interpolate between two colors in each.',
+          'Split an image into the channels of RGB, HSV, YCbCr and L*a*b*, and blend two colors in each space.',
         slug: 'color-spaces',
       },
       {
@@ -58,7 +58,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Gamma',
         description:
-          'The sRGB curve, what medium gray really is, blurring encoded values versus linear light, and gamma adjustment per channel versus on luma.',
+          'Why a pixel value of 128 is not half as bright as 255, and what changes when you blur or adjust an image in linear light instead of encoded values.',
         slug: 'gamma',
       },
     ],
@@ -84,13 +84,13 @@ export const chapters: Chapter[] = [
       {
         title: 'Convolution & correlation',
         description:
-          'Slide a kernel over an image: box, Gaussian, sharpen, Sobel or your own weights, correlation vs convolution with an asymmetric kernel, and four ways to handle the border.',
+          'Filter an image with a box, Gaussian, sharpen or Sobel kernel or your own weights, compare correlation and convolution, and try four border rules.',
         slug: 'convolution',
       },
       {
         title: 'Gaussian & separability',
         description:
-          'Split a 2D Gaussian into two 1D passes, count the multiplications MNPQ vs MN(P+Q), and watch repeated box filtering converge to a Gaussian.',
+          'Split a 2D Gaussian into two 1D passes, compare the multiplications MNPQ and MN(P+Q), and see repeated box filtering approach a Gaussian.',
         slug: 'separable-gaussian',
       },
       {
@@ -131,7 +131,7 @@ export const chapters: Chapter[] = [
     ],
     demos: [
       {
-        title: 'Aliasing & Moiré',
+        title: 'Aliasing & moiré',
         description:
           'Sample a sinusoid below the Nyquist rate and find its alias frequency, then subsample an image with and without a Gaussian pre-filter and watch moiré appear.',
         slug: 'aliasing',
@@ -145,7 +145,7 @@ export const chapters: Chapter[] = [
       {
         title: '2D Fourier transform',
         description:
-          'An image and its magnitude and phase spectrum: click a frequency to see its basis image, apply low-, high- and band-pass filters, paint out stripe noise and check the convolution theorem.',
+          'An image and its magnitude and phase spectrum: click a frequency to see its wave, filter the spectrum, paint out stripe noise and check the convolution theorem.',
         slug: 'fourier-transform',
       },
       {
@@ -157,7 +157,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Deconvolution',
         description:
-          'Undo a known blur by dividing in the frequency domain, watch a tiny amount of noise explode, and tame it with a truncated inverse or a Wiener filter.',
+          'Undo a known blur by dividing in the frequency domain, watch a tiny amount of noise explode, and limit it with a truncated inverse or a Wiener filter.',
         slug: 'deconvolution',
       },
       {
@@ -179,13 +179,13 @@ export const chapters: Chapter[] = [
       {
         title: 'Derivatives & noise',
         description:
-          'Plot a row of an image with its first and second derivative, add noise until the edges drown, then smooth first and see that this equals filtering with a derivative of Gaussian.',
+          'Plot a row of an image with its first and second derivative, add noise until the edges drown, then smooth first. Smoothing and differentiating equals one filter, the derivative of Gaussian.',
         slug: 'edge-derivatives',
       },
       {
         title: 'Canny edge detector',
         description:
-          'Follow a pixel through derivatives of Gaussian, gradient magnitude and orientation, non-maximum suppression and hysteresis thresholding, with adjustable σ and thresholds.',
+          'Follow a pixel through the four steps of Canny edge detection, from the gradient to thinned, connected edges, and change σ and the two thresholds.',
         slug: 'canny',
       },
     ],
@@ -201,19 +201,19 @@ export const chapters: Chapter[] = [
       {
         title: 'Autocorrelation surface',
         description:
-          'Shift a window over flat regions, edges and corners, and compare the change E(u,v) with its quadratic approximation by the second moment matrix M, its ellipse and its eigenvalues.',
+          'Shift a window over flat regions, edges and corners and compare the change E(u,v) with its quadratic approximation by the second moment matrix M.',
         slug: 'autocorrelation',
       },
       {
         title: 'Harris corner detector',
         description:
-          'Follow a pixel through derivatives, the windowed second moment matrix, the cornerness det(M) − α trace(M)², thresholding and non-maximum suppression, and see all pixels in the λ₁/λ₂ plane.',
+          'Follow a pixel from its derivatives to the cornerness det(M) − α trace(M)² and the final corners, and see every pixel in the plane of the two eigenvalues.',
         slug: 'harris',
       },
       {
         title: 'Harris invariance',
         description:
-          'Change brightness and contrast, shift, rotate and scale an image, detect corners again and measure how many come back: covariant with translation and rotation, not with scale.',
+          'Change brightness and contrast, or shift, rotate and scale an image, and count how many corners are found again: Harris is covariant with translation and rotation, not with scale.',
         slug: 'harris-invariance',
       },
     ],
@@ -237,13 +237,13 @@ export const chapters: Chapter[] = [
       {
         title: 'Scale space & DoG',
         description:
-          'Blur an image at growing σ in octaves, subtract neighboring scales, find the extrema in position and scale, and refine and filter them into keypoints whose size follows the image.',
+          'Blur an image at growing σ, subtract neighboring scales and keep the extrema in position and scale as keypoints whose size follows the image.',
         slug: 'scale-space',
       },
       {
         title: 'SIFT descriptor',
         description:
-          'Follow a keypoint through gradients, the orientation histogram, 4 × 4 histograms of 8 orientations, normalization and clamping, and test the 128 values under rotation, scaling and lighting changes.',
+          'Build the 128-value SIFT descriptor of a keypoint step by step and test how it holds up under rotation, scaling and lighting changes.',
         slug: 'sift-descriptor',
       },
       {
@@ -330,13 +330,13 @@ export const chapters: Chapter[] = [
       {
         title: 'SVD visualized',
         description:
-          'Watch A = UΣVᵀ rotate, scale and rotate the unit circle into an ellipse, solve Ax = b with the pseudo-inverse and rebuild an image from its first p singular values.',
+          'See A = UΣVᵀ turn the unit circle into an ellipse, solve Ax = b with the pseudo-inverse, and rebuild an image from its first p singular values.',
         slug: 'svd',
       },
       {
         title: 'Line fitting: vertical vs total least squares',
         description:
-          'Drag points and compare y = mx + b from the normal equations with the line from the smallest eigenvector of AᵀA: vertical lines, rotation and outliers.',
+          'Drag points and compare the line y = mx + b from the normal equations with the line from the smallest eigenvector of AᵀA, and see where they differ for vertical lines, rotated data and outliers.',
         slug: 'line-fitting',
       },
       {
@@ -373,7 +373,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Two-view geometry & epipolar lines',
         description:
-          'Click a point in one image and see its epipolar line in the other, slide the 3D point along its ray, and move the cameras to follow the epipoles and F = [e₁]× P₁ P₀⁺.',
+          'Click a point in one image to see its epipolar line in the other, slide the 3D point along its ray, and move the second camera to see how the epipoles and F = [e₁]× P₁ P₀⁺ change.',
         slug: 'epipolar-geometry',
       },
       {
@@ -404,7 +404,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Matching cost surface',
         description:
-          'Compare SSD, SAD, Lp, Geman–McClure, bias & gain and NCC over a search window, with masks and normalization at the border, occlusion and exposure changes.',
+          'Compare error metrics such as SSD, SAD, Geman–McClure and NCC for every shift of a window, and see which ones survive occlusion, image borders and exposure changes.',
         slug: 'matching-cost',
       },
       {
@@ -428,7 +428,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Patch-based vs regularized flow',
         description:
-          'Compute a flow vector for every pixel with Lucas–Kanade per window or with a smoothness term α²‖∇u‖², and see where each fails: flat regions, edges, repetitive patterns and motion boundaries.',
+          'Compute a flow vector for every pixel, either with Lucas–Kanade per window or with a smoothness term α²‖∇u‖², and see where each fails: flat regions, edges, repeated patterns and motion boundaries.',
         slug: 'optical-flow',
       },
       {
@@ -458,7 +458,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Disparity, depth & triangulation',
         description:
-          'Intersect the rays of two parallel cameras: depth from disparity Z = f·T/d, a depth error that grows with Z², the baseline trade-off, noise and wrong matches.',
+          'Intersect the rays of two parallel cameras to get the depth Z = f·T/d, and see how the depth error grows with Z² and how baseline, noise and wrong matches affect it.',
         slug: 'stereo-depth',
       },
       {
@@ -470,13 +470,13 @@ export const chapters: Chapter[] = [
       {
         title: 'Scanline matching cost',
         description:
-          'Plot the SSD or NCC window cost of a pixel along the scanline: clear, flat and repeated minima, small vs large windows, and a hierarchical search on a pyramid.',
+          'Plot the SSD or NCC cost of a pixel along the scanline and see when its minimum is clear, flat or repeated, how window size changes it, and how a pyramid search finds it faster.',
         slug: 'scanline-matching',
       },
       {
         title: 'Disparity map',
         description:
-          'Compute a disparity map by window matching and by scanline stereo with dynamic programming: occlusions, streaking, and stereo as match quality plus smoothness.',
+          'Compute a disparity map by window matching and by scanline stereo with dynamic programming, and compare how they handle occlusions and streaking.',
         slug: 'disparity-map',
       },
       {
@@ -515,7 +515,7 @@ export const chapters: Chapter[] = [
       {
         title: 'Time of flight',
         description:
-          'Depth from the round trip of light, d = c·Δt/2: the timing precision a pulse needs, and the phase shift of a modulated signal with its ambiguity range c/2f.',
+          'Depth from the round trip of light, d = c·Δt/2: how precisely a pulse must be timed, and how the phase shift of a modulated signal gives depth up to the range c/2f.',
         slug: 'time-of-flight',
       },
     ],
