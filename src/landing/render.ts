@@ -10,6 +10,14 @@ function renderHero(): string {
 </section>`;
 }
 
+function renderCredits(): string {
+  return `<section class="credits" id="credits">
+  <h2>Credits</h2>
+  <p>The chapters roughly follow the <em>Computer Vision</em> lecture at FAU Erlangen-Nürnberg. The demos and explanations are written independently; no slides, figures or images from the lecture are used.</p>
+  <p>All images in the demos are generated, apart from images you open yourself, which are processed in your browser and never uploaded.</p>
+</section>`;
+}
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 function renderToc(): string {
@@ -38,5 +46,6 @@ function renderChapter(c: Chapter, base: string): string {
 /** Landing page body, rendered at build time so the content and demo links are in the static HTML. */
 export function renderLanding(base: string): string {
   return `${renderHero()}
-<div class="layout">${renderToc()}<div class="chapters">${chapters.map((c) => renderChapter(c, base)).join('\n')}</div></div>`;
+<div class="layout">${renderToc()}<div class="chapters">${chapters.map((c) => renderChapter(c, base)).join('\n')}</div></div>
+${renderCredits()}`;
 }

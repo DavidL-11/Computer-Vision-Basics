@@ -52,6 +52,6 @@ export function initPage(options: PageOptions = {}): void {
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
-  footer.innerHTML = `<div class="container"><span>Computer Vision Basics</span><a href="${home}">All chapters</a></div>`;
+  footer.innerHTML = `<div class="container"><span>Computer Vision Basics · Unofficial study aid, roughly aligned with the <em>Computer Vision</em> lecture at FAU Erlangen-Nürnberg. Not affiliated with or endorsed by FAU.</span><span><a href="${home}#credits">Credits</a> · <a href="${home}">All chapters</a></span></div>`;
   document.body.append(footer);
 }

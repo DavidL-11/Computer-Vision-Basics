@@ -139,3 +139,16 @@
     padding: 0 0 0.25rem;
   }
 }
+
+.credits {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  max-width: 720px;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  scroll-margin-top: 60px;
+}
+.credits h2 {
+  margin: 0 0 0.5rem;
+}
