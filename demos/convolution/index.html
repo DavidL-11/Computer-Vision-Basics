@@ -73,17 +73,15 @@
           not: a filter with a single 1 at \([k, l] = [2, 1]\) (2 pixels right, 1 down) moves the image by 2 pixels
           left and 1 up under correlation, and right and down under convolution. The flip gives convolution its useful properties:
         </p>
-        <ul>
-          <li>Commutative: \(a * b = b * a\), so there is no conceptual difference between filter and signal.</li>
-          <li>
-            Associative: \(a * (b * c) = (a * b) * c\), so several filters in a row,
-            \(((a * b_1) * b_2) * b_3\), can be combined into one filter \(a * (b_1 * b_2 * b_3)\). Chaining two
-            correlations also gives a single filter, but it is not the correlation of the two kernels, because the
-            flipped kernel is involved.
-          </li>
-          <li>Distributes over addition, \(a * (b + c) = (a * b) + (a * c)\), and scalars factor out, \(ka * b = a * kb = k(a * b)\).</li>
-          <li>Identity: the unit impulse \(e = [0, 0, 1, 0, 0]\) gives \(a * e = a\).</li>
-        </ul>
+        <p>
+          Convolution behaves like multiplication of numbers. The order does not matter, \(a * b = b * a\), so image and
+          kernel are interchangeable. Grouping does not matter either, \(a * (b * c) = (a * b) * c\): blurring an image
+          and then applying Sobel is the same as filtering once with the convolution \(\text{blur} * \text{Sobel}\), which
+          is what the “apply” setting exploits. Chaining two correlations also reduces to a single filter, but it is not
+          the correlation of the two kernels, because the flipped kernel is involved. Convolution also distributes
+          over addition, and a constant factor can be pulled out. The 3 × 3 identity preset, a lone 1 in the center, is
+          the neutral element: \(a * e = a\).
+        </p>
         <p>
           Under convolution, an image with a single bright pixel produces a copy of the filter, which is why \(f\) is
           also called the <em>impulse response</em>.

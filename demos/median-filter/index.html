@@ -92,9 +92,8 @@
 
         <h2>Median filter</h2>
         <p>
-          The median filter selects the median intensity in the window: it sorts the values and takes the middle one.
-          Because it is based on the ordering of the gray levels, it is a <em>rank filter</em>, like the min, max and
-          range filters.
+          The median filter sorts the values in the window and outputs the middle one. Min, max and range filters also
+          work on the sorted values, and together they form the family of <em>rank filters</em>.
         </p>
         $$ M = \operatorname{median} \{ I_1, \dots, I_N \} $$
         <p>

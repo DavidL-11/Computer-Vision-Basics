@@ -93,19 +93,11 @@
       <article class="explanation">
         <h2>Invariance and covariance</h2>
         <p>
-          Two different properties are wanted from a detector, depending on the kind of change:
+          Lighting and geometry need different words. Brighter or higher-contrast lighting should not change where
+          corners are found: the detector should be <strong>invariant</strong> to it. A shifted, rotated or scaled
+          image should give corners that shifted, rotated or scaled with it: the detector should be
+          <strong>covariant</strong> with the transformation, so corners of the two versions can be paired.
         </p>
-        <ul>
-          <li>
-            <strong>Invariance</strong> to photometric changes such as brightness and contrast: the image is
-            transformed, and the corner locations do not change.
-          </li>
-          <li>
-            <strong>Covariance</strong> with geometric changes such as translation, rotation and scale: in two
-            transformed versions of the same image, features are detected at corresponding locations, so they move
-            along with the image.
-          </li>
-        </ul>
 
         <h2>Affine intensity change</h2>
         <p>An affine intensity change adjusts the contrast with a gain \(a\) and the brightness with an offset \(b\):</p>
@@ -131,13 +123,11 @@
 
         <h2>Scaling</h2>
         <p>
-          Imagine a rounded corner that fits inside the window. Scale the image up and the corner spills out of the
-          window: every window along it now sees an almost straight edge, and all points are classified as edges. The
-          corner is lost. Scaling down merges fine structures, such as small squares, into one blob with different
-          corners. And where a corner survives, the detector places it relative to its window, so its position no
-          longer maps exactly onto the corner in the other image. The Harris corner locations are
-          <strong>not covariant with scaling</strong>, because the window
-          has a fixed size in pixels. Detectors for matching between images of different scale also have to choose
+          Take a rounded corner whose bend is about as wide as the window. Enlarge the image and the bend becomes much
+          wider than the window, so each window now sees something close to a straight edge and the corner
+          disappears. Shrinking does the opposite: small squares merge into one blob with different corners. Even where
+          a corner survives, its position may not map exactly onto the corner in the other image. Harris corners are
+          <strong>not covariant with scaling</strong>, because the window has a fixed size in pixels. Detectors for matching between images of different scale also have to choose
           the size of the window per point, by searching in scale space as well, for example with the Difference of
           Gaussians (see <a href="../scale-space/">Scale space &amp; DoG</a>). How many corners are lost in the demo
           depends on the image, since sharp and rounded corners behave differently.

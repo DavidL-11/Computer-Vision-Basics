@@ -101,12 +101,11 @@
         <h2>What a descriptor should do</h2>
         <p>
           Detection gives each keypoint a position and a scale, for example from the
-          <a href="../scale-space/">Difference of Gaussians</a>. The descriptor extracts a vector from the patch around
-          it that is <strong>robust</strong>: it stays nearly the same when the patch is seen again under a different
-          viewpoint or light, and <strong>distinctive</strong>: different patches give different vectors. It should
-          also be <strong>compact</strong> and fast to compute and compare. Most descriptors are templates,
-          histograms, or combinations of both, and most use edge and gradient information, which captures texture;
-          color is rarely used. SIFT is a set of local histograms of oriented gradients.
+          <a href="../scale-space/">Difference of Gaussians</a>. The descriptor turns the patch around it into a vector
+          that should change little when the same point is seen again under another viewpoint or light, yet differ
+          between different points. Raw pixel values fail the first test, so SIFT counts gradient orientations in
+          small cells instead: a few numbers per cell, insensitive to small shifts, and based on texture rather than
+          color.
         </p>
 
         <h2>The steps</h2>
@@ -154,10 +153,7 @@
         <h2>In practice</h2>
         <p>
           The same keypoint in the transformed image is described at the mapped position and scale, which is known
-          here, so only the descriptor is tested and not the detector. Efficient implementations compute the oriented
-          histograms with steerable filters, filters whose orientation can be set to that of each histogram bin. SURF
-          is a fast approximation of the same idea with box filters on integral images, about six times faster at
-          similar quality. How the vectors are compared is the topic of
+          here, so only the descriptor is tested and not the detector. How the vectors are compared is the topic of
           <a href="../feature-matching/">matching and the ratio test</a>.
         </p>
 

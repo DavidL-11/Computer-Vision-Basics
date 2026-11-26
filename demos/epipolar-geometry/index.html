@@ -79,15 +79,15 @@
           <li>The <strong>epipolar lines</strong> \(l_0\) and \(l_1\) are where the epipolar plane cuts the image planes. They contain \(x_0\) and \(x_1\) and the epipoles.</li>
         </ul>
         <p>
-          Every point \(X\) has its own epipolar plane, but they all contain the baseline: they rotate about it like the
-          pages of a book. So all epipolar lines of an image pass through its epipole, and together they form a
-          <em>pencil</em> of lines.
+          Each point \(X\) gives its own epipolar plane, and all of them share the baseline, like the pages of a book
+          share the spine. Hence every epipolar line of an image runs through that image's epipole (the "lines of all
+          corners" option shows this).
         </p>
 
         <h2>Why the match has to lie on a line</h2>
         <p>
-          The camera center is the right null space of the projection matrix, \(P C = 0\). If \(X\) is on the ray through
-          \(C\), so is every point \(X + \lambda C\), and they all project to the same pixel:
+          The camera center \(C\) is the one point that \(P\) sends to nothing: \(P C = 0\). Adding a multiple of \(C\)
+          to a point \(X\) slides it along the ray through \(C\) without changing its pixel:
         </p>
         $$ x \cong P (X + \lambda C) = P X + \lambda P C = P X $$
         <p>
@@ -99,12 +99,12 @@
 
         <h2>Backprojection with the pseudo-inverse</h2>
         <p>
-          \(P_0\) is a 3 × 4 matrix and has no inverse, but its pseudo-inverse \(P_0^+ = P_0^\top (P_0 P_0^\top)^{-1}\)
-          gives a point with the same projection:
+          \(P_0\) is 3 × 4 and cannot be inverted, but \(P_0^+ = P_0^\top (P_0 P_0^\top)^{-1}\) still lets us pick some
+          point that lands on a given pixel:
         </p>
         $$ X^+ = P_0^+ x_0, \qquad P_0 X^+ = P_0 P_0^+ x_0 = x_0 $$
         <p>
-          \(X^+\) lies on the ray, and together with the camera center it defines it: the ray is
+          \(X^+\) is just one point on the ray of \(x_0\); with \(C_0\) it fixes the ray as
           \(\operatorname{join}(X^+, C_0)\).
         </p>
 
@@ -119,7 +119,7 @@
         <p>
           (\([v]_\times\) is the cross-product matrix of any 3-vector \(v\), with \([v]_\times m = v \times m\); some texts print it with the opposite sign, which only flips the sign of \(F\)). The
           <strong>fundamental matrix</strong> \(F\) is a linear map from points in image 0 to lines in image 1, and it
-          contains the intrinsic and extrinsic parameters of both cameras. Since \(x_1\) lies on \(l_1\):
+          depends on the intrinsics and the relative pose of both cameras. Since \(x_1\) lies on \(l_1\):
         </p>
         $$ l_1 = F x_0, \qquad x_1^\top F x_0 = 0, \qquad l_0 = F^\top x_1 $$
         <p>

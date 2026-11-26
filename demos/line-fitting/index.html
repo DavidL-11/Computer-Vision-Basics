@@ -56,10 +56,9 @@
       <article class="explanation">
         <h2>Least squares</h2>
         <p>
-          Least squares picks the model that minimizes the sum of squared differences between the data and the model.
-          The objective is clearly specified and the optimum has a closed form, which makes it the standard first tool
-          for fitting. It has two weaknesses: it is sensitive to outliers, because a squared error lets one bad point
-          dominate, and it can only return a single fit even when the data contain several lines.
+          Least squares picks the model with the smallest sum of squared differences between data and model. The
+          optimum comes out of a formula, so there is nothing to tune. The price: a single bad point, squared, can
+          pull the whole fit towards it, and only one line is ever returned, even if the points follow two.
         </p>
 
         <h2>Vertical least squares</h2>
@@ -97,20 +96,13 @@
           special case.
         </p>
 
-        <h2>Recap: two common optimization problems</h2>
-        <ul>
-          <li>
-            Minimize \(\|Ax - b\|^2\), the least-squares solution of \(Ax = b\): \(x = (A^\top A)^{-1} A^\top b\), in
-            MATLAB <code>x = A \ b</code>.
-          </li>
-          <li>
-            Minimize \(x^\top A^\top A\, x\) subject to \(x^\top x = 1\), the non-trivial least-squares solution of
-            \(Ax = 0\): the eigenvector of \(A^\top A\) with the smallest eigenvalue.
-          </li>
-        </ul>
+        <h2>Two problems that keep coming back</h2>
         <p>
-          Both come back when estimating a <a href="../homography/">homography</a> and when
-          <a href="../dlt-calibration/">calibrating a camera</a>, where they are called Method 1 and Method 2.
+          The two fits above are instances of two general problems. For \(Ax = b\) one minimizes
+          \(\|Ax - b\|^2\), giving \(x = (A^\top A)^{-1} A^\top b\). For \(Ax = 0\) the zero vector is a useless answer,
+          so one minimizes \(x^\top A^\top A\, x\) under \(x^\top x = 1\), which gives the eigenvector of \(A^\top A\)
+          with the smallest eigenvalue. Both return when estimating a <a href="../homography/">homography</a> and when
+          <a href="../dlt-calibration/">calibrating a camera</a>, there as Method 1 and Method 2.
         </p>
 
         <h2>Try this</h2>

@@ -95,8 +95,8 @@
           As a matrix, the 2D kernel is the outer product of a column and a row vector, a matrix of rank 1. A small
           example with integer weights:
         </p>
-        $$ \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; 2 \\ 1 &amp; 2 &amp; 1 \end{bmatrix} =
-           \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 &amp; 1 \end{bmatrix} $$
+        $$ \begin{bmatrix} 1 &amp; 4 &amp; 6 &amp; 4 &amp; 1 \\ 4 &amp; 16 &amp; 24 &amp; 16 &amp; 4 \\ 6 &amp; 24 &amp; 36 &amp; 24 &amp; 6 \\ 4 &amp; 16 &amp; 24 &amp; 16 &amp; 4 \\ 1 &amp; 4 &amp; 6 &amp; 4 &amp; 1 \end{bmatrix} =
+           \begin{bmatrix} 1 \\ 4 \\ 6 \\ 4 \\ 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 4 &amp; 6 &amp; 4 &amp; 1 \end{bmatrix} $$
         <p>
           Because convolution is associative, filtering with the 2D kernel is the same as filtering with the row kernel
           and then with the column kernel:
@@ -104,8 +104,8 @@
         $$ I * G_\sigma(x, y) = \big( I * G_\sigma(x) \big) * G_\sigma(y) $$
         <p>
           An \(M \times N\) image with a \(P \times Q\) filter requires \(MNPQ\) multiplications, the two passes only
-          \(MN(P + Q)\). The saving grows with the filter size: for a \(9 \times 9\) filter the speedup is
-          \((9 \cdot 9)/(9 + 9) = 4.5\). Every kernel of rank 1 is separable, for example the box filter and the Sobel
+          \(MN(P + Q)\). The saving grows with the filter size: a \(15 \times 15\) kernel needs 225
+          multiplications per pixel directly but only 30 in two passes, a factor of 7.5. Every kernel of rank 1 is separable, for example the box filter and the Sobel
           filter \(S_x = \left[\begin{smallmatrix} 1 \\ 2 \\ 1 \end{smallmatrix}\right] [\,-1 \;\; 0 \;\; 1\,]\);
           whether a kernel is separable, and into which vectors, can be read off its singular value decomposition.
         </p>
@@ -121,8 +121,8 @@
         <p>
           A box filter can be computed with a running sum at a cost that does not depend on its width, so a few box
           passes are a cheap way to approximate a large Gaussian. A Gaussian convolved with a Gaussian is again a
-          Gaussian, and the variances add as well, \(\sigma^2 = \sigma_1^2 + \sigma_2^2\): convolving two times with
-          width \(\sigma\) is the same as convolving once with width \(\sigma \sqrt{2}\).
+          Gaussian, and the variances add as well, \(\sigma^2 = \sigma_1^2 + \sigma_2^2\): blurring twice with \(\sigma\) equals one blur with
+          \(\sigma \sqrt{2}\).
         </p>
 
         <h2>Try this</h2>

@@ -85,15 +85,15 @@
 
         <h2>Intrinsics \(K\)</h2>
         <p>
-          Start with the simplest camera: no rotation (\(R = I\)), center at the origin (\(t = 0\)), square pixels
-          (\(f_x = f_y = f\)), principal point at \((0, 0)\) and no skew:
+          The simplest case has the camera at the origin looking along \(Z\) (\(R = I\), \(t = 0\)) and an ideal
+          sensor: square pixels (\(f_x = f_y = f\)), the principal point at \((0, 0)\), and no skew:
         </p>
         $$
           w \begin{bmatrix} u \\ v \\ 1 \end{bmatrix} =
           \begin{bmatrix} f &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; f &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{bmatrix}
           \begin{bmatrix} X \\ Y \\ Z \\ 1 \end{bmatrix}
         $$
-        <p>Real cameras relax these assumptions one at a time:</p>
+        <p>Dropping the sensor assumptions one at a time gives the entries of \(K\):</p>
         <ul>
           <li>
             <strong>\(u_0, v_0\)</strong>: the <em>principal point</em>, where the optical axis hits the sensor. The

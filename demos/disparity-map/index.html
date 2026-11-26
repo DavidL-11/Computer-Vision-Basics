@@ -119,17 +119,17 @@
         </p>
 
         <h2>Stereo as energy minimization</h2>
-        <p>The path minimizes an energy with two parts, which describe a good stereo correspondence:</p>
+        <p>The chosen path is the one with the lowest energy:</p>
         $$ E = \underbrace{\sum_\text{matches} C(x, d)}_\text{match quality} + \underbrace{\kappa \cdot \#\text{occlusions}}_\text{smoothness} $$
-        <ol>
-          <li><strong>Match quality:</strong> each pixel should find a good match in the other image.</li>
-          <li><strong>Smoothness:</strong> neighboring pixels should usually have about the same disparity.</li>
-        </ol>
         <p>
-          Every row is optimized on its own, so nothing ties a row to the rows above and below. Where the data is weak, as
-          on the flat panel, neighboring rows choose different paths and the map shows horizontal <strong>streaks</strong>.
-          Dynamic programming cannot optimize a full 2D grid of pixels; coherent 2D solutions need other energy
-          minimization methods, such as graph cuts or belief propagation.
+          The first term rewards pairs of pixels that look alike. The second discourages jumps in disparity, since
+          every jump costs occlusion steps, so neighbors tend to keep the same disparity.
+        </p>
+        <p>
+          Each row is solved separately, and nothing ties it to the rows above and below. Where the costs say little,
+          as on the flat panel, every row makes its own guess and the map shows horizontal <strong>streaks</strong>.
+          Dynamic programming only works along a path; to make a whole 2D grid of pixels consistent one needs other
+          energy minimization methods, such as graph cuts or belief propagation.
         </p>
 
         <h2>Try this</h2>

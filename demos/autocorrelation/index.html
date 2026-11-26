@@ -88,22 +88,12 @@
       <article class="explanation">
         <h2>Interest points</h2>
         <p>
-          Many tasks need points that can be found again in another image of the same scene: aligning images for a
-          panorama, 3D reconstruction from many photos, tracking motion, image retrieval and object recognition. They
-          all follow three steps: <strong>detect</strong> distinctive points, <strong>describe</strong> the
-          neighborhood of each one as a vector, and <strong>match</strong> the descriptors between images. Good
-          interest points are
-        </p>
-        <ul>
-          <li><strong>repeatable:</strong> the same point is found despite geometric and photometric changes,</li>
-          <li><strong>salient:</strong> each point is distinctive,</li>
-          <li><strong>compact and efficient:</strong> there are far fewer points than pixels,</li>
-          <li><strong>local:</strong> each point covers a small area, which makes it robust to clutter and occlusion.</li>
-        </ul>
-        <p>
-          The detector runs on each image independently, without knowing where the point will end up in the other
-          image. What it can check is how stable a location is: how much its neighborhood changes when it is shifted
-          slightly.
+          Stitching a panorama or reconstructing a scene from several photos starts with points that can be found
+          again in each image: detect them, describe their surroundings, then match the descriptors. A good point is
+          distinctive, small enough to survive clutter and occlusion, and found again after a change of viewpoint or
+          lighting, and there are far fewer of them than pixels. Each image is searched on its own, without knowing
+          where the point ends up in the other one. So the detector can only ask how much the neighborhood of a
+          location changes when the window is moved slightly.
         </p>
 
         <h2>Change of appearance under a shift</h2>
@@ -112,16 +102,12 @@
         <p>
           The window function \(w\) is 1 inside the window and 0 outside (box), or a Gaussian that weights the center
           more (here with \(\sigma = r / 2\) for the window radius \(r\)). Its weights sum to 1, so the values don't depend
-          on the window size. \(E\) is a weighted sum of squared differences; the lecture calls it the autocorrelation
-          because it measures how well the window correlates with its shifted copy. Small values mean that the
-          shifted window looks like the original one (high correlation, black), large values that it looks different
-          (white). The shape of \(E\) tells the three cases apart:
+          on the window size. The lecture calls \(E\) the autocorrelation, since it measures how well the window
+          correlates with its shifted copy: small values (black in the \(E\) map) mean the shifted window still looks
+          like the original, large values (white) that it does not. In a flat region the map is dark everywhere. On an
+          edge, a dark line runs through the center along the edge, because sliding along it changes nothing. At a
+          corner only a dark dot remains in the center.
         </p>
-        <ul>
-          <li><strong>Flat region:</strong> \(E\) is small for every shift, and the map is dark everywhere.</li>
-          <li><strong>Edge:</strong> \(E\) stays small along the edge, a dark line through the center.</li>
-          <li><strong>Corner:</strong> \(E\) grows in every direction, only a dark dot remains in the center.</li>
-        </ul>
         <p>
           A corner is a distinct minimum of \(E\). Computing \(E\) directly is slow, though: it costs the window size
           times the number of shifts for every pixel of the image.

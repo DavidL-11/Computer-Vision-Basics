@@ -85,24 +85,15 @@
         <h2>Matching by distance</h2>
         <p>
           After <a href="../scale-space/">detection</a> and <a href="../sift-descriptor/">description</a>, every
-          feature is a 128-dimensional vector. To find correspondences:
+          feature is a 128-dimensional vector. The simplest matcher pairs each feature of \(A\) with its nearest neighbor
+          in \(B\), measured by the Euclidean distance \(d_1\), and gives up on pairs whose distance exceeds a threshold.
         </p>
-        <ul>
-          <li>compute the distance in feature space, here the Euclidean distance between SIFT descriptors,</li>
-          <li>match each feature to the one with the lowest distance, its nearest neighbor,</li>
-          <li>ignore matches whose distance is above a threshold: no match.</li>
-        </ul>
-        <p>This has two problems:</p>
-        <ul>
-          <li>
-            The threshold is hard to pick. Distances of correct matches depend on how much the view changed, and
-            those of incorrect ones on the image content, so the two distributions overlap.
-          </li>
-          <li>
-            Features that are not distinctive, for example on repetitive structures, have many close neighbors, only
-            one of which is correct. A small distance says nothing about whether the right one was picked.
-          </li>
-        </ul>
+        <p>
+          A fixed threshold works poorly. How far a correct pair lies apart depends on how much the view changed,
+          while the distance of a wrong pair depends on the image content, so the two histograms below overlap. And a
+          feature on a repetitive structure, such as the checkerboard in the shapes image, has many similar
+          candidates: a small \(d_1\) does not tell whether the right one was picked.
+        </p>
 
         <h2>Nearest neighbor distance ratio</h2>
         <p>
@@ -110,15 +101,12 @@
           second closest NN2:
         </p>
         $$ \text{accept if } \frac{d_1}{d_2} \le \tau $$
-        <ul>
-          <li>If \(d_1 \approx d_2\), the ratio is close to 1: the match is too close to call.</li>
-          <li>If \(d_1 \ll d_2\), the ratio tends to 0: one neighbor clearly stands out.</li>
-        </ul>
         <p>
-          Sorting by the ratio puts the matches in order of confidence. Lowe computed the distribution of the ratio
-          for 40,000 keypoints with hand-labeled ground truth: correct matches pile up at low ratios, incorrect ones
-          near 1. The second nearest neighbor serves as an estimate of how close an incorrect match can be in this
-          part of feature space.
+          A ratio near 1 means the best candidate is hardly better than the runner-up, so the match is ambiguous; a
+          ratio near 0 means one candidate clearly stands out. \(d_2\) acts as an estimate of how close a wrong
+          neighbor typically gets in that region of feature space. In Lowe's experiments with hand-labeled
+          matches, correct matches had low ratios and wrong ones lay close to 1, as in the right histogram. Ordering
+          the matches by their ratio therefore ranks them by confidence.
         </p>
 
         <h2>Choosing the threshold</h2>

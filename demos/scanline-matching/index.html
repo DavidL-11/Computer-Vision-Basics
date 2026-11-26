@@ -130,19 +130,19 @@
 
         <h2>Window size</h2>
         <p>
-          A small window gives detail: it can follow small objects and stays close to depth edges, but it contains little
-          structure, so noise and ambiguity make it fail more often. A large window averages noise away and resolves more
-          ambiguities, but it blurs depth edges, because near a boundary it contains parts at two different depths. Adapting
-          the window size to the image content gives better results than any fixed size.
+          Compare the dashed and the solid curve above. The small window sees little structure, so its cost is noisy and
+          sometimes has the wrong minimum, but it stays sharp near depth edges. The large window averages the noise away
+          and settles on a single minimum, until it reaches a depth edge: there it covers two depths at once and
+          matches neither. No single size is best everywhere, which is why some methods choose the size per pixel.
         </p>
 
         <h2>Hierarchical correspondence</h2>
         <p>
-          A full search costs one window comparison per candidate disparity, for every pixel. On an image
-          <a href="../coarse-to-fine/">pyramid</a>, every level halves the disparities: the full range is searched only on
-          the coarsest, small level, and each finer level only checks a few disparities around twice the estimate from the
-          level above. This is faster and handles large disparity ranges, such as outdoor scenes with near and far
-          objects, as long as the coarse level does not pick the wrong minimum.
+          A full search compares one window per candidate disparity, for every pixel. On an image
+          <a href="../coarse-to-fine/">pyramid</a>, each level halves the disparities, so the whole range is only
+          searched on the smallest image. Each finer level then checks a few disparities around twice the estimate
+          from the level above. This saves most comparisons when the range is wide, but if the coarse level picks the
+          wrong minimum, the finer levels never see the right one.
         </p>
 
         <h2>Try this</h2>

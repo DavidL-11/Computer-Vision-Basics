@@ -103,9 +103,9 @@
         <p>The simplest metric is the sum of squared differences, the squared L2 norm of the error vector:</p>
         $$ E_{SSD}(\mathbf{u}) = \sum_i \left[ I_1(\mathbf{x}_i + \mathbf{u}) - I_0(\mathbf{x}_i) \right]^2 = \sum_i e_i^2 $$
         <p>
-          Small errors count little and large errors a lot. That makes the SSD tolerant to low-amplitude noise and easy
-          to minimize, since it is smooth. But it is not robust: a few large errors, e.g. from an occluded part of the
-          window, dominate the sum. The sum of absolute differences, the L1 norm, weighs them less:
+          Squaring makes the SSD smooth, so it is easy to minimize, and small noise hardly matters. The price is that
+          a few badly matching pixels, say an occluded corner of the window, can outweigh all the others. The sum of
+          absolute differences, the L1 norm, grows only linearly with the error:
         </p>
         $$ E_{SAD}(\mathbf{u}) = \sum_i |e_i| $$
 
@@ -113,14 +113,14 @@
         <p>Both are special cases of the Lp norm of the error vector, with \(p = 2\) and \(p = 1\):</p>
         $$ E_{L_p}(\mathbf{u}) = \Big( \sum_i |e_i|^p \Big)^{1/p} $$
         <p>
-          Values \(p < 1\) also make sense for matching, even though the result is no longer a norm (it violates the
-          triangle inequality). More generally, the sum of robust differences applies a kernel \(\rho\) to each error:
+          Exponents \(p < 1\) can be used for matching as well, although the result is then no longer a norm. In
+          general, a kernel \(\rho\) is applied to every error, giving the sum of robust differences:
         </p>
         $$ E_{SRD}(\mathbf{u}) = \sum_i \rho(e_i), \qquad \rho_{GM}(x) = \frac{x^2}{1 + x^2 / a^2} $$
         <p>
-          \(\rho(x) = |x|^p\) gives the Lp norm, but for \(p \le 1\) it is not differentiable at 0, which is bad for
-          optimization methods. The Geman–McClure kernel is quadratic for small errors like the SSD, but it levels off
-          at \(a^2\) for errors much larger than \(a\), so outliers can only contribute a bounded amount.
+          \(\rho(x) = |x|^p\) gives the Lp norm, whose kink at 0 (for \(p \le 1\)) is awkward for gradient-based
+          minimization. The Geman–McClure kernel has no kink: it behaves like the SSD for errors below \(a\) and
+          levels off at \(a^2\) beyond, so no single pixel can contribute more than that.
         </p>
 
         <h2>Outside the image and masked pixels</h2>
@@ -139,8 +139,8 @@
 
         <h2>Bias and gain</h2>
         <p>
-          If the frames were taken with different exposure, aperture or even different cameras, their intensities are
-          not directly comparable. A linear model maps one to the other, \(I_0(\mathbf{x}) \rightarrow \alpha
+          When the exposure differs between the frames, for example after the camera adjusted its aperture, the same
+          surface has different intensities in both. A linear model maps one to the other, \(I_0(\mathbf{x}) \rightarrow \alpha
           I_0(\mathbf{x}) + \beta\), and the SSD becomes
         </p>
         $$ E_{SSD}(\mathbf{u}, \alpha, \beta) = \sum_i \left[ I_1(\mathbf{x}_i + \mathbf{u}) - (\alpha I_0(\mathbf{x}_i) + \beta) \right]^2 $$

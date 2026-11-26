@@ -67,15 +67,11 @@
 
       <article class="explanation">
         <h2>Correspondence and reconstruction</h2>
-        <p>A stereo system has to solve two problems:</p>
-        <ul>
-          <li><strong>Correspondence:</strong> which pixel in the left image and which in the right image show the same scene point?</li>
-          <li><strong>Reconstruction:</strong> given a correspondence and the geometry of the cameras, where is the point?</li>
-        </ul>
         <p>
-          This demo is about the second problem and assumes the simplest setup: both optical axes are parallel, both
-          image planes lie in the same plane, and the scanlines are aligned, \(y_L = y_R\). A point can then only
-          correspond to a point on the same scanline, and its two pixels differ only in \(x\). Other setups can be
+          Stereo splits into two questions. <em>Correspondence</em> asks which left pixel and which right pixel show
+          the same scene point; <em>reconstruction</em> asks where that point is, once the pair and the camera geometry
+          are known. This page only deals with reconstruction, in the simplest geometry: parallel optical axes, image
+          planes in one plane, and \(y_L = y_R\). Matching pixels then differ only in \(x\). Other camera setups can be
           brought into this form by <a href="../rectification/">rectification</a>.
         </p>
 
@@ -108,10 +104,10 @@
 
         <h2>Noise and wrong matches</h2>
         <p>
-          Sensor noise, quantization and discretization shift the measured pixels, and each shift tilts a ray. Near the
-          cameras, where the rays meet at a large angle, that barely moves the intersection; far away, where they are
-          almost parallel, it moves it a lot. A wrong correspondence is worse: if the pixel of \(P\) in the left image is
-          matched with the pixel of \(Q\) in the right image, the rays still meet, but at a point where there is nothing.
+          A measured pixel is never exactly where the point projects, so the ray through it is slightly tilted. Where
+          the two rays cross at a wide angle (near the cameras) the intersection hardly moves; where they are almost
+          parallel (far away) it slides a long way along them. A wrong pairing does more damage: match the left pixel
+          of \(P\) with the right pixel of \(Q\) and the rays still cross, but at a point that is not in the scene.
         </p>
 
         <h2>Try this</h2>

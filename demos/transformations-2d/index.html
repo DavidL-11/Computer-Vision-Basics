@@ -46,10 +46,10 @@
       <article class="explanation">
         <h2>Parametric transformations</h2>
         <p>
-          A transformation \(T\) is a machine that changes coordinates: every point \(p\) goes to \(p' = T(p)\). It is
-          <em>global</em> (or parametric) when the same rule applies to every point and a few parameters describe it:
-          2 for a translation, 1 for a rotation, 2 for a scaling. Aligning two images, for example from matched
-          features, means finding these parameters. The plane here uses image coordinates, with \(x\) to the right and
+          A transformation \(T\) sends every point \(p\) to a new position \(p' = T(p)\). If one rule moves all points
+          and a handful of numbers fix it, it is <em>parametric</em> (or global): a shift by \((t_x, t_y)\) needs two
+          numbers, a turn about the origin one angle. Aligning two images, say from matched features, then means
+          finding those numbers. The plane here uses image coordinates, with \(x\) to the right and
           \(y\) down; the image covers \([-1, 1]^2\) with its center at the origin. The faint grid and "F" are the
           original, the solid ones their image under the transformation. The two colored segments start out
           parallel; on the teal one, the dot is the image of its midpoint and the ring is the midpoint of its image.

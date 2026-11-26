@@ -11,7 +11,7 @@
       <section class="demo-intro">
         <h1>Canny edge detector</h1>
         <p class="lead">
-          The most widely used edge detector turns the image gradient into thin, connected edge curves in four steps.
+          Canny's detector, one of the most widely used, turns the image gradient into thin, connected edge curves in four steps.
           Change the scale and the thresholds, and follow a single pixel through every step.
         </p>
       </section>
@@ -96,20 +96,13 @@
 
       <article class="explanation">
         <h2>What makes a good edge detector</h2>
-        <ul>
-          <li>
-            <strong>Good detection:</strong> it finds all real edges and ignores noise and other artifacts.
-          </li>
-          <li>
-            <strong>Good localization:</strong> the detected edges are as close as possible to the true edges, and
-            the detector returns only one point for each true edge point.
-          </li>
-        </ul>
         <p>
-          Canny modeled edges as ideal steps corrupted by additive Gaussian noise and looked for the linear filter that
-          optimizes the product of the signal-to-noise ratio and the localization. The first derivative of a Gaussian
-          approximates this optimal operator closely. Filtering alone still gives thick, broken responses, so three more
-          steps turn them into thin, connected curves.
+          A detector should miss no real edge and report no noise, and each edge it reports should lie on the true
+          edge and be a single point wide. These goals compete, because more smoothing removes noise but also moves and
+          blurs edges. Canny made this precise for an ideal step edge with additive Gaussian noise and searched for the
+          linear filter with the best product of signal-to-noise ratio and localization. The derivative of a Gaussian
+          comes close to that optimum. Filtering alone still gives thick, broken responses, so three more steps turn
+          them into thin, connected curves.
         </p>
 
         <h2>Step 1: derivatives of Gaussian</h2>
@@ -152,26 +145,20 @@
         <h2>Step 4: hysteresis thresholding</h2>
         <p>
           The thinned magnitude still contains small responses from noise and texture. A single threshold either lets
-          them through or breaks real edges into dashes wherever their contrast dips. Hysteresis uses two thresholds:
-        </p>
-        <ul>
-          <li>magnitude above the high threshold: <strong>strong</strong> edge pixel,</li>
-          <li>magnitude below the low threshold: noise, discarded,</li>
-          <li>magnitude in between: <strong>weak</strong> edge pixel.</li>
-        </ul>
-        <p>
-          Starting from the strong pixels, edges are followed into connected weak pixels, which is a connected
-          components search over the 8 neighbors of each pixel. A curve has to be strong in one place only, and it is
-          then kept as long as it stays above the low threshold. Here both thresholds are given as fractions of the
-          largest magnitude in the image.
+          them through or breaks real edges into dashes wherever their contrast dips. Hysteresis uses two: pixels above the
+          high threshold are <strong>strong</strong> and certainly edges, pixels below the low threshold are
+          discarded, and the <strong>weak</strong> pixels in between are kept only if they connect to a strong one
+          through neighboring weak pixels (the 8 neighbors of each pixel, as in a connected components search). A curve
+          therefore has to be strong in one place only. Both thresholds are given as fractions of the largest
+          magnitude in the image, and the Thresholds panel shows the three classes.
         </p>
 
         <h2>Choosing σ</h2>
         <p>
-          The choice of \(\sigma\) depends on the desired behavior: a large \(\sigma\) detects large-scale edges and
-          suppresses noise, a small \(\sigma\) detects fine features. Canny finds every intensity edge at the chosen
-          scale, including texture and shadow boundaries. Which of them are useful is left to the application, which
-          can only choose if all edges were found in the first place.
+          \(\sigma\) sets the scale you are looking at. With a large value, only the outlines of big structures
+          survive and noise is gone; with a small one, fine texture and noise show up as edges too. At any scale the
+          detector reports every intensity edge, shadows and texture included. Deciding which of them matter is left
+          to the application.
         </p>
 
         <h2>Try this</h2>

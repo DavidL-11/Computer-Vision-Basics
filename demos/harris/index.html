@@ -116,16 +116,10 @@
         <h2>From the second moment matrix to a score</h2>
         <p>
           The <a href="../autocorrelation/">autocorrelation surface</a> showed the idea: a window is distinctive if
-          shifting it in any direction changes its content. The Harris detector builds on three approximations:
-        </p>
-        <ul>
-          <li>distinctiveness is approximated by the local autocorrelation \(E(u, v)\),</li>
-          <li>the autocorrelation is approximated by the second moment matrix, \(E(u, v) \approx [u \;\, v] \, M \, [u \;\, v]^\top\),</li>
-          <li>cornerness is a function of the eigenvalues \(\lambda_1, \lambda_2\) of \(M\): a corner has two large eigenvalues.</li>
-        </ul>
-        <p>
-          Instead of computing the eigenvalues at every pixel, Harris uses that the determinant is their product and
-          the trace their sum:
+          every shift changes its content, that is, if \(E(u, v)\) grows in all directions. Harris replaces \(E\) by
+          its quadratic approximation \(E(u, v) \approx [u \;\, v] \, M \, [u \;\, v]^\top\) and judges \(M\) by its
+          eigenvalues \(\lambda_1, \lambda_2\): both must be large. The eigenvalues are not computed explicitly,
+          because the determinant is their product and the trace their sum:
         </p>
         $$ C = \lambda_1 \lambda_2 - \alpha (\lambda_1 + \lambda_2)^2 = \det(M) - \alpha \operatorname{trace}(M)^2 $$
         <p>
@@ -134,20 +128,17 @@
         </p>
 
         <h2>The algorithm</h2>
-        <ol start="0">
-          <li>Input: the image \(I\). \(M\) is computed at every pixel.</li>
-          <li>Compute the image derivatives \(I_x\) and \(I_y\), optionally after blurring the image (\(\sigma_D\)).</li>
-          <li>Compute the entries of \(M\) as products of the derivatives: \(I_x^2\), \(I_y^2\), \(I_x I_y\).</li>
-          <li>Filter each product with a Gaussian \(g\) of width \(\sigma_I\): this is the window function \(w\).</li>
-          <li>Compute the cornerness with element-wise products \(\odot\):</li>
-        </ol>
-        $$ C = g(I_x^2) \odot g(I_y^2) - g(I_x \odot I_y)^2 - \alpha \left[ g(I_x^2) + g(I_y^2) \right]^2 $$
-        <ol start="5">
-          <li>Threshold \(C\) to keep only high cornerness. Here \(t\) is a fraction of the largest \(C\) in the image.</li>
-          <li>Non-maximum suppression: keep a pixel only if its \(C\) is the largest in its neighborhood of \(2r + 1\) pixels square.</li>
-        </ol>
         <p>
-          Everything up to step 4 is linear filtering and pixel-wise arithmetic, which makes the detector fast.
+          The panels above follow the numbered steps. First (1) the derivatives \(I_x, I_y\) are taken, optionally of an
+          image blurred with \(\sigma_D\). Squaring and multiplying them pixel by pixel (2) gives the three entries of
+          \(M\), and a Gaussian of width \(\sigma_I\) (3) sums them over a neighborhood: this Gaussian is the window
+          \(w\). With \(\odot\) for element-wise products, the cornerness (4) is
+        </p>
+        $$ C = g(I_x^2) \odot g(I_y^2) - g(I_x \odot I_y)^2 - \alpha \left[ g(I_x^2) + g(I_y^2) \right]^2 $$
+        <p>
+          Pixels with \(C\) above a threshold \(t\) (5), here a fraction of the largest \(C\), are candidates, and
+          non-maximum suppression (6) keeps those that are the largest in their \((2r + 1) \times (2r + 1)\)
+          neighborhood. Up to step 4 this is only filtering and arithmetic per pixel, so it is fast.
         </p>
 
         <h2>The plane of eigenvalues</h2>

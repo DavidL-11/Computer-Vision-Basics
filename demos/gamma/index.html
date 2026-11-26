@@ -108,26 +108,25 @@
 
         <h2>Medium gray</h2>
         <p>
-          Alternating black and white lines emit exactly half the light of white. The gray value that looks the same
-          is not 128, but
+          In the gray panel, the surround is made of single-pixel lines that are alternately black and white, so on
+          average it emits half the light of a white screen. To match it, the squares have to be set to
         </p>
-        $$ v = 0.5^{1/2.2} \cdot 255 \approx 186 \qquad (\text{with the exact sRGB curve: } 188). $$
+        $$ v = 0.5^{1/2.2} \cdot 255 \approx 186 \qquad (\text{with the exact sRGB curve: } 188), $$
         <p>
-          Conversely, 128 is only \((128/255)^{2.2} \approx 22\,\%\) of the light. The comparison only works if the
-          lines are displayed at one line per screen pixel and your display follows sRGB; if you see moiré, set the page
-          zoom to 100 %.
+          not to 128, which gives only \((128/255)^{2.2} \approx 22\,\%\) of the light. This only works when each
+          line is one screen pixel wide and the display follows sRGB; if you see moiré, set the page zoom to 100 %.
         </p>
 
         <h2>Linear vs encoded</h2>
         <p>
-          Light adds up linearly. An operation that mixes light (blurring, resizing, anti-aliasing, blending two
-          images) should therefore work on linear intensities:
+          Two lamps together give the sum of their light, so a blur or a resize, which averages light, should be
+          computed on linear intensities. Pixel values have to be decoded first and encoded again afterwards:
         </p>
         $$ \text{decode} \;\to\; \text{process} \;\to\; \text{encode} $$
         <p>
-          Averaging encoded values is too dark: black and white give 128 instead of 188. Between red and green the
-          mix gets a dark, muddy band, and small bright lights lose most of their energy when blurred. The table in the
-          values panel shows these averages.
+          In the blur panel, the middle image averages encoded values and comes out too dark: a black and a white pixel
+          mix to 128, while half the light of white is 188. Red and green stripes turn into a dark band, and small
+          bright dots lose most of their glow. The table lists three such averages.
         </p>
 
         <h2>Adjusting gamma</h2>

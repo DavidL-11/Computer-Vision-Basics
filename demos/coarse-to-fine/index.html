@@ -11,7 +11,7 @@
       <section class="demo-intro">
         <h1>Coarse-to-fine alignment</h1>
         <p class="lead">
-          Lucas–Kanade only sees a few pixels far: when a window moves farther than the size of its structures, the
+          Lucas–Kanade can only follow a motion up to about the size of the structures in the window: beyond that, the
           linearization points the wrong way. Shrinking both images shrinks the motion too. Estimate it on a small,
           blurred copy first, refine the estimate level by level up to full resolution, and compare with Lucas–Kanade
           on the full images alone.

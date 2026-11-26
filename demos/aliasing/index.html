@@ -110,8 +110,9 @@
         <p>
           \(2 f_\text{max}\) is the <em>Nyquist rate</em>, and \(f_s / 2\) the <em>Nyquist frequency</em> of a given
           sampling rate: more than two samples per period. Above the Nyquist frequency, the alias folds back: raising
-          \(f\) from \(f_s / 2\) to \(f_s\) lowers \(f_a\) from \(f_s / 2\) to 0. This is why wheels in films seem to
-          turn slowly or backwards: the frame rate samples the rotation too sparsely.
+          \(f\) from \(f_s / 2\) to \(f_s\) lowers \(f_a\) from \(f_s / 2\) to 0. A spinning propeller or a fast
+          car wheel in a video looks slow or reversed for this reason: each frame catches it only a little further on
+          than the one before, so the apparent turn per frame is the folded-back alias.
         </p>
 
         <h2>Aliasing in images</h2>

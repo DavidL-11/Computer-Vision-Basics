@@ -67,19 +67,16 @@
       <article class="explanation">
         <h2>The JPEG pipeline</h2>
         <p>
-          A JPEG encoder converts the colors to YCbCr and usually stores the two
-          <a href="../chroma-subsampling/">chroma channels at lower resolution</a>. Each channel is then processed the
-          same way, which this demo shows for a gray image:
+          Before anything else, JPEG moves the colors to YCbCr and usually keeps the two
+          <a href="../chroma-subsampling/">chroma channels at lower resolution</a>. After that every channel goes
+          through the same chain, shown here for a gray image. The image is cut into 8×8 blocks with 128 taken off each
+          value, so that gray 128 becomes 0. A DCT turns each block into 64 coefficients. Each coefficient is divided
+          by its own step \(Q(u, v)\) and rounded to an integer; most high-frequency ones end up as 0. The integers are
+          then read in zigzag order, which groups the zeros, and written out with run-length and Huffman coding.
         </p>
-        <ol>
-          <li>Split the image into 8×8 blocks and subtract 128, so that the values are centered on 0.</li>
-          <li>Transform every block with the discrete cosine transform (DCT).</li>
-          <li>Divide every coefficient by its step \(Q(u, v)\) and round to an integer.</li>
-          <li>Read the integers in zigzag order and store them compactly with run-length and Huffman coding.</li>
-        </ol>
         <p>
-          The decoder multiplies by \(Q\) again and applies the inverse DCT. All steps can be undone exactly except the
-          rounding in step 3: this is where the information, and the file size, is lost.
+          The decoder multiplies by \(Q\) again and applies the inverse DCT. Only the rounding cannot be undone, so
+          that is where both detail and file size are lost.
         </p>
 
         <h2>The discrete cosine transform</h2>
