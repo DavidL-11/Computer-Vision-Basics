@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive iterative closest points (ICP) in 2D: align two partially overlapping scans step by step with point selection, closest-point pairs, weights, rejection and Procrustes, and compare point-to-point with point-to-plane." />
+    <title>Iterative closest points (ICP) in 2D, interactive demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Iterative closest points</h1>
+        <p class="lead">
+          Two scans of the same curve, each in its own coordinates, overlap only in the middle. If we knew which points
+          correspond, one least-squares fit would align them. ICP guesses that each point corresponds to its closest
+          point in the other scan, aligns, and guesses again. Step through it and see what each part of the loop does.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">Step <span id="step-caption"></span>: pairs, and Q at its current pose</span>
+              <span class="view-hint legend">
+                <span class="key dot" style="--key: var(--scan-p)">P, fixed</span>
+                <span class="key dot" style="--key: var(--scan-q)">Q, selected (rings: not selected)</span>
+                <span class="key" style="--key: var(--accent)">pair used, width = weight</span>
+                <span class="key dashed" style="--key: var(--viz-highlight)">pair rejected</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="icp-view" class="icp-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">The two scans</span>
+              <span class="view-hint legend">
+                <span class="key dot" style="--key: var(--scan-p)">P with its normals</span>
+                <span class="key dot" style="--key: var(--scan-q)">Q at the start</span>
+                <span class="key dot" style="--key: var(--fg-faint)">Q at its true position</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="input-view" class="icp-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Distance of Q from its true position</span>
+              <span class="view-hint legend">
+                <span class="key" style="--key: var(--point)">point-to-point</span>
+                <span class="key" style="--key: var(--plane)">point-to-plane</span>
+                <span>RMS per iteration, log scale; dashed: the other distance with the same settings</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="error-plot"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>Registration</h2>
+        <p>
+          A scanner sees an object from one side at a time, and every scan comes in the scanner's own coordinates.
+          Before the scans can be merged into one surface they have to be brought into a common frame. This is usually
+          done in two steps: a coarse alignment, from a known camera path, matched features or a few points picked by
+          hand, and then a fine alignment that starts from there. ICP is the standard method for the second step.
+        </p>
+
+        <h2>Known pairs: Procrustes</h2>
+        <p>
+          Given pairs of corresponding points \((\mathbf{p}_i, \mathbf{q}_i)\), the rotation \(R\) and translation
+          \(\mathbf{t}\) that move \(Q\) onto \(P\) minimize
+        </p>
+        $$ E(R, \mathbf{t}) = \sum_i w_i \, \lVert \mathbf{p}_i - (R \mathbf{q}_i + \mathbf{t}) \rVert^2 . $$
+        <p>
+          This orthogonal Procrustes problem has a closed-form solution. Subtract the (weighted) centroids
+          \(\bar{\mathbf{p}}\) and \(\bar{\mathbf{q}}\), form \(H = \sum_i w_i (\mathbf{q}_i - \bar{\mathbf{q}})
+          (\mathbf{p}_i - \bar{\mathbf{p}})^\top\) and take its <a href="../svd/">SVD</a> \(H = U \Sigma V^\top\). Then
+          \(R = V U^\top\), with the sign of the last column of \(V\) flipped if \(\det(V U^\top) = -1\) so that \(R\) is a
+          rotation and not a reflection, and \(\mathbf{t} = \bar{\mathbf{p}} - R \bar{\mathbf{q}}\).
+        </p>
+
+        <h2>Unknown pairs: iterate</h2>
+        <p>
+          Scans have no labels that say which points belong together. ICP (Besl and McKay, 1992) assumes that every
+          point corresponds to the closest point of the other scan, solves for \(R\) and \(\mathbf{t}\), moves the scan
+          and repeats. With all points and no rejection, no iteration can increase \(E\): the new pose is at least as
+          good for the old pairs, and choosing the closest points again only lowers the distances. So ICP converges,
+          but only to a local minimum; it needs a start that is already roughly right. One iteration has these steps:
+        </p>
+        <ol>
+          <li><strong>Select</strong> points of \(Q\): all, a random subset, or a subset spread evenly over the normal directions (normal-space sampling), so that small features with unusual normals are not missed.</li>
+          <li><strong>Pair</strong> each with the closest point of \(P\). In practice a kD-tree finds it quickly.</li>
+          <li><strong>Weight</strong> the pairs, e.g. by how well the normals of the two points agree.</li>
+          <li><strong>Reject</strong> misleading pairs: the farthest ones, which are often outliers, and those whose partner is on the boundary of \(P\).</li>
+          <li><strong>Solve</strong> for \(R\) and \(\mathbf{t}\), move \(Q\), and repeat until the pose stops changing.</li>
+        </ol>
+
+        <h2>Normals</h2>
+        <p>
+          Sampling, weighting and point-to-plane distances need a normal at each point. It comes from a line fitted
+          (a plane, in 3D) to the \(k\) nearest neighbors of the point by total least squares, as in
+          <a href="../line-fitting/">line fitting</a>: the normal is the direction in which the neighbors spread least.
+          Its sign is arbitrary, which does not matter for any of the uses here.
+        </p>
+
+        <h2>Point-to-point and point-to-plane</h2>
+        <p>
+          Two scans sample the surface at different places, so even at the correct pose a point of \(Q\) does not sit on
+          a point of \(P\), and the point-to-point pairs keep pulling it towards the nearest sample. Measuring the
+          distance to the tangent line (the tangent plane in 3D) of the closest point instead, \((R\mathbf{q}_i +
+          \mathbf{t} - \mathbf{p}_i) \cdot \mathbf{n}_i\), lets points slide along the surface at no cost (Chen and
+          Medioni, 1992). The result no longer depends on how the scans were sampled, and it usually converges in far
+          fewer iterations. This minimization has no closed form; for a small extra rotation \(\delta\theta\) and shift
+          \(\delta\mathbf{t}\) the distances are linear in \((\delta\theta, \delta t_x, \delta t_y)\), and each
+          iteration solves the resulting \(3 \times 3\) least-squares system.
+        </p>
+
+        <h2>Outliers and partial overlap</h2>
+        <p>
+          The squared distance lets a few wrong pairs dominate \(E\). Scanner noise produces stray points far from the
+          surface; rejecting the farthest pairs, e.g. keeping only the closest half, or giving them low weights reduces
+          their pull. A subtler problem is partial overlap: the part of \(Q\) that \(P\) never saw still finds a closest
+          point, the last point of \(P\), and these pairs drag \(Q\) away from the correct pose. Rejecting pairs whose
+          partner lies on the boundary of \(P\) removes them.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Press <em>Play</em>. Point-to-point ICP needs 7 iterations to bring the error from 1.1 to 0.07. Switch the distance to <em>point-to-plane</em>: it is below 0.03 after two iterations. The dashed line in the plot always shows the other choice.</li>
+          <li>Set the noise to 0. Point-to-point still stops at an error of 0.03, because the two scans do not contain the same points; point-to-plane reaches 0.003.</li>
+          <li>Turn off the rejection of pairs on the boundary of \(P\). The right part of \(Q\) is paired with the end of \(P\), and point-to-point ICP drags \(Q\) to a wrong pose with an error of 1.6, worse than where it started.</li>
+          <li>Add 8 outliers: the error stays at 0.38. Keep only the closest 70% of the pairs and it drops to 0.07; weighting by normal agreement alone gives 0.13. With point-to-plane, keeping 50% gives 0.02.</li>
+          <li>Without outliers, keep only 50%: the error ends at 0.56. At the rough start many correct pairs are also far apart, and rejecting them leaves too little to pull \(Q\) into place.</li>
+          <li>Increase the start rotation: both distances find the right pose from 60°. From 65°, point-to-plane jumps far away in its first step, since its linearization assumes a small rotation; from 70°, point-to-point settles in a wrong position as well. ICP only finds the nearest local minimum.</li>
+          <li>Choose the <em>flat with bump</em> curve. With all points, point-to-point ICP stops 0.8 away from the correct pose: along the flat part every point is held by its nearest sample, and only the few points on the bump pull. Point-to-plane lets the flat part slide and gets to 0.05.</li>
+          <li>On the same curve, choose random sampling with 20 samples: most selected points lie on the flat part, which says nothing about the shift along it. Normal-space sampling always includes the sides of the bump.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
