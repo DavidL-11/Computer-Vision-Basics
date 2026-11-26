@@ -12,7 +12,7 @@ import { WorldView } from './worldView';
 import '../../src/shared/styles/demo.css';
 import './vanishing-points.css';
 
-initPage({ title: 'Vanishing points & horizon', chapterId: 'cameras-optics-perspective' });
+initPage({ title: 'Vanishing points & horizon', chapterId: 'cameras-optics' });
 
 function defaults() {
   return {

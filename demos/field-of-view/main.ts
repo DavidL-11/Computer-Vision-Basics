@@ -11,7 +11,7 @@ import { type Model, SideView } from './sideView';
 import '../../src/shared/styles/demo.css';
 import './field-of-view.css';
 
-initPage({ title: 'Focal length, FOV & orthographic projection', chapterId: 'cameras-optics-perspective' });
+initPage({ title: 'Focal length, FOV & orthographic projection', chapterId: 'cameras-optics' });
 
 /** The orthographic image maps 1 m to this many pixels, independent of f and D. */
 const ORTHO_SCALE = 125;

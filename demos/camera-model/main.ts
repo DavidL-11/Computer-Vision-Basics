@@ -8,7 +8,7 @@ import { WorldView } from './worldView';
 import '../../src/shared/styles/demo.css';
 import './camera-model.css';
 
-initPage({ title: 'Pinhole camera: intrinsics & extrinsics', chapterId: 'cameras-optics-perspective' });
+initPage({ title: 'Pinhole camera: intrinsics & extrinsics', chapterId: 'cameras-optics' });
 
 function defaults() {
   const C = { x: -0.6, y: -2.6, z: 2.6 };

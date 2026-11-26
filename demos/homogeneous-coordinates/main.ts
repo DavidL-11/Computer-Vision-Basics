@@ -8,7 +8,7 @@ import { RayView } from './rayView';
 import '../../src/shared/styles/demo.css';
 import './homogeneous.css';
 
-initPage({ title: 'Homogeneous coordinates', chapterId: 'cameras-optics-perspective' });
+initPage({ title: 'Homogeneous coordinates', chapterId: 'cameras-optics' });
 
 const Q_INDEX = 4;
 

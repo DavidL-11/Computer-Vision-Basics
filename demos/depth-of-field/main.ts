@@ -13,7 +13,7 @@ import { type DofLimits, type Layer, circleOfConfusion, dofLimits, hyperfocal, i
 import '../../src/shared/styles/demo.css';
 import './depth-of-field.css';
 
-initPage({ title: 'Thin lens & depth of field', chapterId: 'cameras-optics-perspective' });
+initPage({ title: 'Thin lens & depth of field', chapterId: 'cameras-optics' });
 
 const SENSORS = [
   { name: 'Full frame (36 × 24 mm)', w: 36, h: 24 },

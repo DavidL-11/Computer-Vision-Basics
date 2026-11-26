@@ -255,7 +255,7 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    id: 'cameras-optics-perspective',
+    id: 'cameras-optics',
     number: 7,
     title: 'Cameras and Optics',
     summary:
