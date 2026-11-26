@@ -1,0 +1,46 @@
+:root {
+  --inside: light-dark(#2f6fdf, #6a9cff);
+  --outside: light-dark(#e0892b, #ffac4d);
+  --contour: light-dark(#d02a46, #ff5c77);
+}
+
+.ms-view {
+  background: var(--bg-elev);
+}
+#cell-view canvas {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.ms-cases {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--bg-sunken);
+}
+.ms-case {
+  margin: 0;
+  padding: 0.25rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+.ms-case.is-current {
+  border-color: var(--accent);
+}
+.ms-case figcaption {
+  text-align: center;
+  font: 500 0.78rem var(--font-mono);
+}
+.ms-case .muted {
+  color: var(--fg-faint);
+}
+@media (max-width: 700px) {
+  .ms-cases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ms-case canvas {
+  max-width: 110px;
+  margin: 0 auto;
+}

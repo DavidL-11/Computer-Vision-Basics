@@ -70,6 +70,10 @@ npm run preview   # serve dist/ at http://localhost:4173/
     `TABLETOP` (table, wall, sphere, box): ray-cast `capture()` once per rig, then `render()` the camera image of any
     projected pattern; `lightPlane()` of a projector column in camera coordinates and `planeDepth()`,
     z = −Df / (Ax′ + By′ + Cf).
+  - `marchingSquares.ts`: iso-lines f = c of a sampled grid cell by cell: `caseIndex`, `edgeFraction`, `cellEdges` with a
+    saddle rule, `isoContour()`.
+  - `sceneCanvas.ts`: `SceneCanvas`, a fixed-aspect 2D canvas in data coordinates (y up, equal axes) with pointer events
+    and helpers for dots, segments, text and a signed field.
   - `tex.ts`: TeX helpers (`renderTex`, `eq`, `fmt`, `sci`, `texMatrix`, `texSciMatrix`, `texVector`, `texTuple`) for panels
     with live values.
   - `styles/base.css`: design tokens, fonts, header and footer. `styles/controls.css`: the control kit.

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive marching squares: sample an implicit function f(x, y) on a grid, find where each cell's edges cross f = c by linear interpolation, connect the crossings, and resolve the ambiguous saddle cells." />
+    <title>Marching squares: iso-lines from a sampled function, interactive demo · Computer Vision Basics</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <section class="demo-intro">
+        <h1>Marching squares</h1>
+        <p class="lead">
+          A curve can be stored as the zero set of a function \(f(x, y)\) sampled on a grid. To draw it, each grid cell
+          is handled on its own: which corners are inside, where the edges cross \(f = c\), and how to connect the
+          crossings. Edit the grid values and follow one cell through these steps.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="views">
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Samples \(f(x_i, y_j)\) and the iso-line \(f = c\)</span>
+              <span class="view-hint legend">
+                <span class="key dot" style="--key: var(--inside)">\(f &lt; c\), inside</span>
+                <span class="key dot" style="--key: var(--outside)">\(f \ge c\), outside</span>
+                <span class="key" style="--key: var(--contour)">extracted line</span>
+                <span class="key dashed" style="--key: var(--fg-muted)">true curve</span>
+                <span>click a cell to inspect it, drag a node up or down to change its value</span>
+              </span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="grid-view" class="ms-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card">
+            <figcaption>
+              <span class="view-title">Cell <span id="cell-caption"></span></span>
+              <span class="view-hint">corner values, crossings \(t\) along each edge, and the segments</span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="cell-view" class="ms-view"></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="view card view-wide">
+            <figcaption>
+              <span class="view-title">The 16 cases</span>
+              <span class="view-hint">filled = inside; the case index has bit \(k\) set when corner \(k\) is inside, the selected cell's case is marked</span>
+            </figcaption>
+            <div class="view-body">
+              <div class="view-main">
+                <div id="cases" class="ms-cases"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card values"><div class="view-body"><div id="values" class="view-main values-body" aria-live="polite"></div></div></section>
+
+      <article class="explanation">
+        <h2>Curves as zero sets</h2>
+        <p>
+          An implicit function describes a shape by a value at every point instead of a list of boundary points. On
+          this page \(f &lt; 0\) inside the shape and \(f &gt; 0\) outside, so the boundary is the zero set
+          \(\{(x, y) \mid f(x, y) = 0\}\). More generally, the iso-line for a constant \(c\) is the set where
+          \(f(x, y) = c\). The same idea, one dimension up, is how surfaces are reconstructed from point clouds: build a
+          function that is negative inside the object and extract its zero set.
+        </p>
+        <p>
+          Usually \(f\) is only known at the nodes of a uniform grid. Marching squares turns those samples into a
+          polygonal line.
+        </p>
+
+        <h2>The algorithm</h2>
+        <ol>
+          <li>Sample \(f\) on a uniform grid.</li>
+          <li>
+            For each cell, mark its four corners as inside (\(f &lt; c\)) or outside. That gives one of
+            \(2^4 = 16\) cases. Cases 0 and 15 do not touch the line.
+          </li>
+          <li>
+            An edge whose two corners differ is crossed by the line. Assuming \(f\) is linear along the edge from
+            corner \(a\) to corner \(b\), the crossing lies at
+            $$ t = \frac{c - f_a}{f_b - f_a}, \qquad \mathbf{x} = \mathbf{x}_a + t\,(\mathbf{x}_b - \mathbf{x}_a) . $$
+            If \(f\) is continuous, it must take the value \(c\) somewhere on that edge; the linear guess is where.
+          </li>
+          <li>Connect the crossings inside the cell: one segment for two crossed edges, two segments for four.</li>
+          <li>Repeat for all cells. Neighboring cells compute the same crossing on their shared edge, so the pieces join into closed curves.</li>
+        </ol>
+
+        <h2>Saddles</h2>
+        <p>
+          In cases 5 and 10 the two inside corners are diagonal and all four edges are crossed. Either the two inside
+          corners are cut off separately, or they are joined by a band through the cell, and the corner signs alone
+          cannot tell which. One common rule looks at the center: the mean of the four corner values is the value of
+          the bilinear interpolant there. If it is inside, the inside corners are joined; otherwise they are separated.
+          Always picking the same option instead still gives closed curves, but they can join shapes that are apart or
+          split one that is connected.
+        </p>
+
+        <h2>From squares to cubes</h2>
+        <p>
+          In 3D the cell is a cube with 8 corners and \(2^8 = 256\) cases, and the segments become triangles. That is
+          <a href="../marching-cubes/">marching cubes</a>, the last step of surface reconstruction with implicit
+          functions.
+        </p>
+
+        <h2>Try this</h2>
+        <ul class="try">
+          <li>Lower the number of cells to 4: the circle becomes a polygon with one edge per crossed cell, its vertices close to the true curve and its edges cutting inside it. At 32 cells the two are hard to tell apart.</li>
+          <li>Set the vertex placement to <em>edge midpoint</em>: every crossing sits halfway along its edge and the circle turns into a staircase. The linear interpolation is what makes a coarse grid look smooth.</li>
+          <li>Choose <em>two circles</em> with 8 cells. Between the circles there is a saddle cell. Its center value is positive, so the shapes stay apart. Switch the saddle rule to <em>join</em> and they merge into one.</li>
+          <li>Drag the iso-value \(c\): positive values grow the shape, negative ones shrink it. With two circles and 8 cells, from \(c = 0.25\) the saddle's center value is inside and the extracted curves merge, although the true curves stay apart until about \(c = 0.52\). The grid is too coarse to tell.</li>
+          <li>Choose <em>ring</em> with 5 cells and raise \(c\) to 0.55. The true hole still has a radius of 0.75, but no node falls inside it, so it disappears from the extracted curve. The grid has to be fine enough for the smallest detail.</li>
+          <li>Choose <em>random integers</em> with 5 cells and step through the cells by clicking them; compute \(t\) for one edge by hand and compare it with the value shown.</li>
+        </ul>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
